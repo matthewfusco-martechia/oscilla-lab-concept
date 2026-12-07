@@ -8,6 +8,7 @@
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W = 0, H = 0, x0 = 0, CW = 8, FS = 13, CH = 24, cols = 0, rows = [];
   var LINES = [
+    'pushing the limits of local intelligence',
     'how far can intelligence go on the hardware you already own',
     'the model runs on the device itself, not in the cloud',
     'your data is already on your device',
