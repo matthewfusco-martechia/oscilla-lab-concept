@@ -10,7 +10,7 @@
   var LINES = [
     'pushing the limits of local intelligence',
     'how far can intelligence go on the hardware you already own',
-    'the model runs on the device itself, not in the cloud',
+    'the model runs on the device itself',
     'your data is already on your device',
     'the hardware is ready',
     'open models, your choice',

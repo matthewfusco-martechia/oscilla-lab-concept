@@ -29,14 +29,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="top__in">
     <a class="top__logo" href="index.html"><img src="assets/oscilla-lockup-dark.svg" alt="Oscilla" width="97" height="19"></a>
-    <nav aria-label="Primary"><a href="research.html">Research</a><a href="apps.html">Apps</a><a href="journey.html">Journey</a><a href="about.html" aria-current="page">About</a></nav>
+    <nav aria-label="Primary"><a href="research.html">Research</a><a href="products.html">Products</a><a href="changelog.html">Changelog</a><a href="about.html" aria-current="page">About</a></nav>
     <a class="btn btn--sm" href="#download">Download</a>
   </div>
 </header>
@@ -55,8 +55,9 @@
         <p class="mono">On this page</p>
         <a href="#why"><span>01</span>Why</a>
         <a href="#beliefs"><span>02</span>Beliefs</a>
-        <a href="#founder"><span>03</span>Founder</a>
-        <a href="#contact"><span>04</span>Contact</a>
+        <a href="#story"><span>03</span>Story so far</a>
+        <a href="#founder"><span>04</span>Founder</a>
+        <a href="#contact"><span>05</span>Contact</a>
       </div>
     </aside>
     <div class="secs">
@@ -78,8 +79,20 @@
           <li><span class="n">2.4</span><h3>You should choose your own models.</h3><p>The library is open, and you can import others.</p></li>
         </ol>
       </section>
+      <section class="sec" id="story" aria-labelledby="story-h">
+        <p class="mono sec__no"><b>03</b>Story so far</p>
+        <h2 class="two" id="story-h">From the app down to the engine. <span class="rest">Each step has gone one layer deeper.</span></h2>
+        <ol class="rows record sec__body">
+          <li><time datetime="2025-10">Oct 2025</time><h3>Oscilla is founded</h3><p>In Washington, DC, on one belief: people should be able to use capable AI without giving up control of their data.</p></li>
+          <li><time datetime="2026-04">Apr 2026</time><h3>First, the app</h3><p>Oscilla for iOS: find an open model, download it and talk to it, all on the phone.</p></li>
+          <li><time datetime="2026-10-09">9 Oct 2026</time><h3>Across devices, and into the model</h3><p>Version 2 brings the Mac app, OS Bridge, and OSLO 1.5B, our first model. <a class="link" href="https://www.oscilla.ai/blog/introducing-oslo-1.5b-our-first-model-built-for-local-ai">Article</a></p></li>
+          <li><time datetime="2026-10-30">30 Oct 2026</time><h3>The library keeps moving</h3><p>Two of Liquid AI’s LFM3 models arrive three days after their release. <a class="link" href="https://www.oscilla.ai/blog/inside-lfm3-liquid-ai-oscilla">Article</a></p></li>
+          <li class="now"><time>Now</time><h3>Next, the engine</h3><p>OS Inference, the layer that runs a model on the chip. In research, not released. <a class="link" href="research.html#os-inference">About the research</a></p></li>
+        </ol>
+        <p class="more"><a class="link" href="changelog.html">Every release, in the changelog</a></p>
+      </section>
       <section class="sec" id="founder" aria-labelledby="founder-h">
-        <p class="mono sec__no"><b>03</b>Founder</p>
+        <p class="mono sec__no"><b>04</b>Founder</p>
         <h2 class="two" id="founder-h">Matthew Fusco. <span class="rest">Founder, Washington, DC.</span></h2>
         <div class="lab sec__body">
           <div class="note-slot"><p class="mono">Founder’s note</p><p>A short note in the first person goes here: why Oscilla exists and what the lab is trying to find out. About 80 words.</p></div>
@@ -91,7 +104,7 @@
         </div>
       </section>
       <section class="sec" id="contact" aria-labelledby="contact-h">
-        <p class="mono sec__no"><b>04</b>Contact</p>
+        <p class="mono sec__no"><b>05</b>Contact</p>
         <h2 class="two" id="contact-h">Get in touch.</h2>
         <dl class="kv sec__body" style="max-width:560px">
           <div><dt>Email</dt><dd><a class="link" href="mailto:contact@oscilla.ai">contact@oscilla.ai</a></dd></div>
@@ -115,7 +128,7 @@
   <div class="rule"></div>
   <footer class="foot">
     <p class="mono">© 2026 Oscilla · An independent applied AI lab</p>
-    <nav aria-label="Footer"><a href="https://x.com/OscillaAI">X</a><a href="https://www.linkedin.com/company/oscilla-ai/">LinkedIn</a><a href="https://huggingface.co/Oscilla">Hugging Face</a><a href="https://www.oscilla.ai/terms-of-service">Terms</a><a href="https://www.oscilla.ai/privacy-policy">Privacy</a></nav>
+    <nav aria-label="Footer"><a href="changelog.html">Changelog</a><a href="about.html#contact">Contact</a><a href="https://x.com/OscillaAI">X</a><a href="https://www.linkedin.com/company/oscilla-ai/">LinkedIn</a><a href="https://huggingface.co/Oscilla">Hugging Face</a><a href="https://www.oscilla.ai/terms-of-service">Terms</a><a href="https://www.oscilla.ai/privacy-policy">Privacy</a></nav>
   </footer>
 </div>
 </main>

@@ -230,3 +230,8 @@ ul, ol { list-style: none; padding: 0; }
           mask-image: radial-gradient(ellipse 62% 110% at 100% 45%, #000 0%, rgba(0,0,0,.7) 45%, transparent 88%); }
 @media (max-width: 760px) { .hero--decode > .hero__bg { opacity: .55;
   -webkit-mask-image: linear-gradient(to bottom, #000 0, transparent 66px); mask-image: linear-gradient(to bottom, #000 0, transparent 66px); } }
+
+/* Changelog: compact improved / fixed lines */
+.cl { margin-top: 18px; color: var(--muted); font-size: 15px; display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.cl .mono { color: var(--faint); }
+@media (max-width: 640px) { .cl { grid-template-columns: 1fr; gap: 2px; } }
