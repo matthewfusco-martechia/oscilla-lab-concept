@@ -26,7 +26,7 @@
 <div class="frame" id="top">
   <section class="hero">
     <p class="mono"><span>Independent applied AI lab</span><span>Washington, DC</span><span>Est. October 2025</span></p>
-    <h1>Intelligence that runs on the hardware you already own. <span class="rest">We research on-device AI, and ship what we learn as apps for iPhone and Mac.</span></h1>
+    <h1>Intelligence that runs on the hardware you already own. <span class="rest">Oscilla is an independent lab for on-device AI. What we learn, we ship.</span></h1>
     <div class="hero__actions">
       <a class="btn" href="#download">Get the apps</a>
       <a class="btn btn--line" href="research.html">Read the research</a>
@@ -59,28 +59,27 @@
     <div class="secs">
       <section class="sec" id="thesis" aria-labelledby="thesis-h">
         <p class="mono sec__no"><b>01</b>Thesis</p>
-        <h2 class="two" id="thesis-h">Most of what you would ask a model about is already on your device. <span class="rest">So that is where the model should run.</span></h2>
+        <h2 class="two" id="thesis-h">What you would ask a model about is already on your device. <span class="rest">So that is where the model should run.</span></h2>
         <ol class="rows sec__body">
-          <li><span class="n">1.1</span><h3>Intelligence should run where your data already is.</h3><p>Your notes, your files, your unfinished thinking. The data should not have to travel to be useful.</p></li>
-          <li><span class="n">1.2</span><h3>The hardware people own is more capable than it is given credit for.</h3><p>An iPhone 13 can run a language model with 1.5 billion parameters by itself. A Mac can run larger ones. Our research asks how far that goes.</p></li>
-          <li><span class="n">1.3</span><h3>Software you depend on should not meter you.</h3><p>The apps are free, with no subscription, no purchase and no app-imposed rate limits.</p></li>
-          <li><span class="n">1.4</span><h3>You should choose your own models.</h3><p>The library is open: 65 models across 15 families, and you can import compatible MLX models from Hugging Face.</p></li>
+          <li><span class="n">1.1</span><h3>Your data is already here.</h3><p>Notes, files, unfinished thinking. It should not have to travel to be useful.</p></li>
+          <li><span class="n">1.2</span><h3>The hardware is ready.</h3><p>An iPhone 13 can run a 1.5-billion-parameter language model by itself. A Mac can run larger ones.</p></li>
+          <li><span class="n">1.3</span><h3>Nothing is metered.</h3><p>The apps are free, and you choose the models.</p></li>
         </ol>
       </section>
 
       <section class="sec" id="stack" aria-labelledby="stack-h">
         <p class="mono sec__no"><b>02</b>The stack</p>
-        <h2 class="two" id="stack-h">We work on every layer of local AI. <span class="rest">Three are released. One is still research, and we say so.</span></h2>
+        <h2 class="two" id="stack-h">From the app in your hand down to the chip. <span class="rest">Three layers are released. One is still research.</span></h2>
         <figure class="fig sec__body" data-stack>
           <div class="fig__bar mono"><span>Fig. 1</span><span>Exploded view, top to bottom</span></div>
           <div class="stack">
             <div class="stack__art"><svg viewBox="0 0 560 700" role="img" aria-label="Exploded drawing of five layers: the apps, OS Bridge, open models, OS Inference and Apple silicon"></svg></div>
             <ol class="stack__list">
-              <li data-k="apps"><button type="button" aria-pressed="false"><span class="n">01</span><h3>Oscilla for iOS and macOS</h3><span class="status">Released</span><p>Where you try the work. Discover, download and run open models on your own devices.</p></button></li>
-              <li data-k="system"><button type="button" aria-pressed="false"><span class="n">02</span><h3>OS Bridge</h3><span class="status">Released</span><p>Use your Mac’s models, Projects, Assistants and conversations from your iPhone. Paired by QR code on your local network; inference stays on the Mac.</p></button></li>
-              <li data-k="model"><button type="button" aria-pressed="false"><span class="n">03</span><h3>Open models</h3><span class="status">Released</span><p>A library of 65 open models from other labs, alongside OSLO 1.5B, our own first model built for local use.</p></button></li>
-              <li data-k="engine"><button type="button" aria-pressed="false"><span class="n">04</span><h3>OS Inference</h3><span class="status status--research">In research</span><p>An experimental inference engine for Apple silicon, with an emphasis on iPhone. Not released.</p></button></li>
-              <li data-k="silicon"><button type="button" aria-pressed="false"><span class="n">05</span><h3>Apple silicon</h3><span class="mono">By Apple</span><p>The chip already in your iPhone or Mac. Everything above runs here, not in a data centre.</p></button></li>
+              <li data-k="apps"><button type="button" aria-pressed="false"><span class="n">01</span><h3>Oscilla for iOS and macOS</h3><span class="status">Released</span><p>Where you try the work.</p></button></li>
+              <li data-k="system"><button type="button" aria-pressed="false"><span class="n">02</span><h3>OS Bridge</h3><span class="status">Released</span><p>Your Mac’s models, from your iPhone, over your own network.</p></button></li>
+              <li data-k="model"><button type="button" aria-pressed="false"><span class="n">03</span><h3>Open models</h3><span class="status">Released</span><p>65 open models from other labs, and OSLO 1.5B, our own.</p></button></li>
+              <li data-k="engine"><button type="button" aria-pressed="false"><span class="n">04</span><h3>OS Inference</h3><span class="status status--research">In research</span><p>Our experimental engine for Apple silicon. Not released.</p></button></li>
+              <li data-k="silicon"><button type="button" aria-pressed="false"><span class="n">05</span><h3>Apple silicon</h3><span class="mono">By Apple</span><p>The chip already in your iPhone or Mac. Everything above runs here.</p></button></li>
             </ol>
           </div>
           <figcaption class="fig__cap mono"><span>Illustration, not to scale. Select a layer.</span></figcaption>
@@ -89,18 +88,13 @@
 
       <section class="sec" id="research" aria-labelledby="research-h">
         <p class="mono sec__no"><b>03</b>Research</p>
-        <h2 class="two" id="research-h">Making models run well on the devices people already have. <span class="rest">Applied work, in three areas, with its status stated plainly.</span></h2>
-        <ol class="rows sec__body">
-          <li><span class="n">3.1</span><h3>Efficient inference</h3><p>Making models run faster, in less memory and with less energy, on Apple silicon. <span class="status status--research" style="margin-left:6px">In research</span></p></li>
-          <li><span class="n">3.2</span><h3>Personal systems</h3><p>Memory, assistants, and devices that share one intelligence. OS Bridge came from this work. <span class="status" style="margin-left:6px">Released</span></p></li>
-          <li><span class="n">3.3</span><h3>Open tooling</h3><p>What other developers would need to build on-device AI well. Nothing here has been published yet. <span class="status status--planned" style="margin-left:6px">Planned</span></p></li>
-        </ol>
-        <div class="split">
+        <h2 class="two" id="research-h">How far can this hardware go? <span class="rest">That is the research. One model is out, and one engine is still in the lab.</span></h2>
+        <div class="split sec__body">
           <article class="card">
             <div class="fig__bar mono"><span>Engine</span><span class="status status--research">In research</span></div>
             <div class="card__body">
               <h3>OS Inference</h3>
-              <p>An experimental inference engine for Apple silicon, with an emphasis on iPhone. Today the apps run models with MLX. OS Inference is our own work on the layer underneath, and it has not been released.</p>
+              <p>Our own engine for Apple silicon, with the iPhone as the hardest case. It is not released.</p>
               <p class="quote">We will share results once we have measured them.</p>
             </div>
           </article>
@@ -125,31 +119,31 @@
 
       <section class="sec" id="apps" aria-labelledby="apps-h">
         <p class="mono sec__no"><b>04</b>Apps</p>
-        <h2 class="two" id="apps-h">The apps are where you try the work. <span class="rest">Both run open models on the device in front of you.</span></h2>
+        <h2 class="two" id="apps-h">Try it yourself. <span class="rest">Free, for iPhone and Mac.</span></h2>
         <div class="shots sec__body">
           <figure class="fig">
             <div class="fig__bar mono"><span>Fig. 2</span><span>Version 2.0.9 · macOS 26 or later, Apple silicon</span></div>
             <div class="shot__img"><img src="assets/screens/macos-chat.png" alt="Oscilla for macOS, showing a conversation with the sidebar of chats and projects" width="1886" height="1323" loading="lazy"></div>
-            <figcaption class="shot__txt"><h3>Oscilla for macOS</h3><p>Run larger open models in a native desktop app, with Assistants, Projects and voice mode.</p><a class="btn btn--sm" href="https://www.oscilla.ai/download">Download for Mac</a></figcaption>
+            <figcaption class="shot__txt"><h3>Oscilla for macOS</h3><p>Larger open models, with Assistants, Projects and voice mode.</p><a class="btn btn--sm" href="https://www.oscilla.ai/download">Download for Mac</a></figcaption>
           </figure>
           <figure class="fig">
             <div class="fig__bar mono"><span>Fig. 3</span><span>Version 2.0.8 · iOS 26 or later</span></div>
             <div class="shot__img"><img src="assets/screens/ios-model-library.png" alt="Oscilla for iOS on iPhone, showing the model library" width="690" height="1361" loading="lazy"></div>
-            <figcaption class="shot__txt"><h3>Oscilla for iOS</h3><p>Discover, download and run open models directly on iPhone.</p><a class="btn btn--sm" href="https://apps.apple.com/us/app/oscilla-local-ai/id6759628356">Download for iPhone</a></figcaption>
+            <figcaption class="shot__txt"><h3>Oscilla for iOS</h3><p>Open models, running on the phone itself.</p><a class="btn btn--sm" href="https://apps.apple.com/us/app/oscilla-local-ai/id6759628356">Download for iPhone</a></figcaption>
           </figure>
         </div>
-        <p class="more"><a class="link" href="apps.html">More about the apps, OS Bridge and the model library</a></p>
+        <p class="more"><a class="link" href="apps.html">More about the apps</a></p>
       </section>
 
       <section class="sec" id="record" aria-labelledby="record-h">
         <p class="mono sec__no"><b>05</b>Record</p>
-        <h2 class="two" id="record-h">What we have shipped, and when. <span class="rest">A small lab is easiest to judge by what it puts in people’s hands.</span></h2>
+        <h2 class="two" id="record-h">How we got here. <span class="rest">Newest first.</span></h2>
         <ol class="rows record sec__body">
-          <li class="now"><time>Now</time><h3>OS Inference</h3><p>Our own inference engine for Apple silicon. In research, not released.</p></li>
-          <li><time datetime="2026-10-30">30 Oct 2026</time><h3>LFM3 support</h3><p>Liquid AI’s latest models come to Oscilla. <a class="link" href="https://www.oscilla.ai/blog/inside-lfm3-liquid-ai-oscilla">Article</a></p></li>
-          <li><time datetime="2026-10-09">09 Oct 2026</time><h3>Version 2</h3><p>Oscilla for macOS, OS Bridge between iPhone and Mac, and OSLO 1.5B, our first model. <a class="link" href="https://www.oscilla.ai/blog/introducing-oslo-1.5b-our-first-model-built-for-local-ai">Article</a></p></li>
-          <li><time datetime="2026-04">Apr 2026</time><h3>Oscilla for iOS</h3><p>Discover, download and run open models directly on iPhone.</p></li>
-          <li><time datetime="2025-10">Oct 2025</time><h3>Oscilla is founded</h3><p>An independent applied AI lab in Washington, DC.</p></li>
+          <li class="now"><time>Now</time><h3>OS Inference</h3><p>In research. Not released.</p></li>
+          <li><time datetime="2026-10-30">30 Oct 2026</time><h3>LFM3 support</h3><p>Liquid AI’s latest models arrive. <a class="link" href="https://www.oscilla.ai/blog/inside-lfm3-liquid-ai-oscilla">Article</a></p></li>
+          <li><time datetime="2026-10-09">09 Oct 2026</time><h3>Version 2</h3><p>The Mac app, OS Bridge, and OSLO 1.5B, our first model. <a class="link" href="https://www.oscilla.ai/blog/introducing-oslo-1.5b-our-first-model-built-for-local-ai">Article</a></p></li>
+          <li><time datetime="2026-04">Apr 2026</time><h3>Oscilla for iOS</h3><p>The first app ships.</p></li>
+          <li><time datetime="2025-10">Oct 2025</time><h3>Oscilla is founded</h3><p>Washington, DC.</p></li>
         </ol>
         <p class="more"><a class="link" href="journey.html">The whole journey</a></p>
       </section>
@@ -167,11 +161,10 @@
 
       <section class="sec" id="lab" aria-labelledby="lab-h">
         <p class="mono sec__no"><b>07</b>The lab</p>
-        <h2 class="two" id="lab-h">Small, independent, and in Washington, DC. <span class="rest">What we learn, we ship, so you can try it yourself.</span></h2>
+        <h2 class="two" id="lab-h">Small, independent, and in Washington, DC.</h2>
         <div class="lab sec__body">
           <div>
-            <p>Oscilla was founded in October 2025 to find out how far intelligence can go on the devices people already own. We are a small lab, and we try not to sound bigger than we are.</p>
-            <p>The work moves in one direction: research informs engineering, engineering becomes products, and the products let anyone check the work for themselves.</p>
+            <p>Oscilla was founded in October 2025 to find out how far intelligence can go on the devices people already own. What we learn, we ship, so anyone can check the work.</p>
           </div>
           <dl class="kv" style="margin-top:0">
             <div><dt>Founder</dt><dd>Matthew Fusco</dd></div>
