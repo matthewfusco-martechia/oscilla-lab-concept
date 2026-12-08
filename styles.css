@@ -235,3 +235,23 @@ ul, ol { list-style: none; padding: 0; }
 .cl { margin-top: 18px; color: var(--muted); font-size: 15px; display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px; align-items: baseline; }
 .cl .mono { color: var(--faint); }
 @media (max-width: 640px) { .cl { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Lab restructure: benchmark figure, initiative list, impact strip */
+.bench__in { padding: 26px 20px; display: grid; gap: 14px; }
+.bench__row { display: grid; grid-template-columns: 120px minmax(0, 1fr) 56px; gap: 14px; align-items: center; }
+.bench__bar { height: 22px; width: var(--w); background: var(--rule-2); }
+.bench__row--us .bench__bar { background: var(--ember); }
+.bench__row b { font: 400 19px var(--sans, inherit); letter-spacing: -0.02em; text-align: right; }
+.init h3 small { display: block; margin-top: 6px; font-size: 15px; letter-spacing: 0; color: var(--muted); }
+.spec--impact { border: 1px solid var(--rule); }
+.spec--impact dd small { display: block; margin-top: 6px; font: 400 12.5px var(--mono); letter-spacing: 0; color: var(--muted); }
+.sec .note-slot.sec__body { max-width: 640px; }
+.rows .status { margin-left: 8px; }
+@media (max-width: 640px) { .bench__row { grid-template-columns: 96px minmax(0, 1fr) 44px; } }
+.init > a { grid-template-columns: 48px 168px minmax(0, 1fr) auto; }
+@media (max-width: 760px) { .init > a { grid-template-columns: 1fr; } }
+
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.three .card h3 { font-size: 22px; }
+h3.sub { font-weight: 400; font-size: 22px; letter-spacing: -0.02em; color: var(--fg); margin-bottom: 14px; }
+@media (max-width: 900px) { .three { grid-template-columns: 1fr; } }

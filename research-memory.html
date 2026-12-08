@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- seo -->
+<title>Memory-efficient inference — Oscilla Research</title>
+<meta name="description" content="On a phone, memory decides which models can run at all. Active research.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oscilla">
+<meta property="og:title" content="Memory-efficient inference — Oscilla Research">
+<meta property="og:description" content="On a phone, memory decides which models can run at all. Active research.">
+<meta property="og:url" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/research-memory.html">
+<meta property="og:image" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oscilla: pushing the limits of local intelligence">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@OscillaAI">
+<meta name="twitter:title" content="Memory-efficient inference — Oscilla Research">
+<meta name="twitter:description" content="On a phone, memory decides which models can run at all. Active research.">
+<meta name="twitter:image" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/og.png">
+<!-- /seo -->
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=11">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <a class="top__logo" href="index.html"><img src="assets/oscilla-lockup-dark.svg" alt="Oscilla" width="97" height="19"></a>
+    <nav aria-label="Primary"><a href="research.html" aria-current="page">Research</a><a href="products.html">Products</a><a href="journal.html">Journal</a><a href="about.html">About</a></nav>
+    <a class="btn btn--sm" href="download.html">Download</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="frame" id="top">
+  <section class="hero hero--page">
+    <p class="mono"><span><a href="index.html">Oscilla</a></span><span><a href="research.html">Research</a></span><span>Memory-efficient inference</span></p>
+    <h1>Memory-efficient inference. <span class="rest">Capable models inside the memory a device really has.</span></h1>
+    <p class="mono" style="margin-top:18px"><span class="status status--research">Active research</span></p>
+    <p class="lede">On a phone, memory decides which models can run at all. Active research.</p>
+  </section>
+  <div class="rule"></div>
+  <div class="body">
+    <aside class="index" aria-label="On this page">
+      <div class="index__in">
+        <p class="mono">On this page</p>
+        <a href="#problem"><span>01</span>Problem</a>
+        <a href="#approach"><span>02</span>Approach</a>
+        <a href="#findings"><span>03</span>Findings</a>
+        <a href="#status"><span>04</span>Status</a>
+      </div>
+    </aside>
+    <div class="secs">
+      <section class="sec" id="problem" aria-labelledby="problem-h">
+        <p class="mono sec__no"><b>01</b>Problem</p>
+        <h2 class="two" id="problem-h">The whole model has to fit. <span class="rest">Beside everything else the device is doing.</span></h2>
+        <div class="prose sec__body"><p>A cloud server can add memory. A phone cannot. The model’s weights, its working memory and its context all share the same fixed space with the rest of the system.</p></div>
+      </section>
+      <section class="sec" id="approach" aria-labelledby="approach-h">
+        <p class="mono sec__no"><b>02</b>Approach</p>
+        <h2 class="two" id="approach-h">Where the memory goes, and how to spend less.</h2>
+        <ol class="rows sec__body">
+          <li><span class="n">2.1</span><h3>Quantization</h3><p>Storing weights at lower precision, and finding how far that can go before answers get worse.</p></li>
+          <li><span class="n">2.2</span><h3>KV cache</h3><p>Reusing what the model has already computed across a conversation.</p></li>
+          <li><span class="n">2.3</span><h3>Context</h3><p>How much the model can read at once, and what that costs in memory.</p></li>
+        </ol>
+      </section>
+      <section class="sec" id="findings" aria-labelledby="findings-h">
+        <p class="mono sec__no"><b>03</b>Findings</p>
+        <h2 class="two" id="findings-h">Nothing published yet.</h2>
+        <div class="note-slot sec__body"><p class="mono">Draft · Findings</p><p>Any measured memory figures: model, device, before and after, and what was traded away.</p></div>
+      </section>
+      <section class="sec" id="status" aria-labelledby="status-h">
+        <p class="mono sec__no"><b>04</b>Status</p>
+        <h2 class="two" id="status-h">Active research. <span class="rest">Closely tied to OS Inference.</span></h2>
+        <p class="more"><a class="link" href="research-os-inference.html">OS Inference</a> &nbsp; <a class="link" href="research.html">All research</a></p>
+      </section>
+
+    </div>
+  </div>
+  <div class="rule"></div>
+  <section class="close" id="download" aria-labelledby="download-h">
+    <h2 class="two" id="download-h">Try it yourself. <span class="rest">Free. No subscription, no purchase, no app-imposed rate limits.</span></h2>
+    <div class="hero__actions">
+      <a class="btn" href="https://apps.apple.com/us/app/oscilla-local-ai/id6759628356">Download for iPhone</a>
+      <a class="btn" href="download.html#mac">Download for Mac</a>
+    </div>
+    <p class="mono" style="margin-top:24px">iOS 26 or later · macOS 26 or later, Apple silicon</p>
+  </section>
+  <div class="rule"></div>
+  <footer class="foot">
+    <p class="mono">© 2026 Oscilla · An independent applied AI lab</p>
+    <nav aria-label="Footer"><a href="download.html">Download</a><a href="changelog.html">Changelog</a><a href="about.html#contact">Contact</a><a href="https://x.com/OscillaAI">X</a><a href="https://www.linkedin.com/company/oscilla-ai/">LinkedIn</a><a href="https://huggingface.co/Oscilla">Hugging Face</a><a href="https://www.oscilla.ai/terms-of-service">Terms</a><a href="https://www.oscilla.ai/privacy-policy">Privacy</a></nav>
+  </footer>
+</div>
+</main>
+<script src="site.js?v=2"></script>
+</body>
+</html>

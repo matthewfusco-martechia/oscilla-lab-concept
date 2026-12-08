@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- seo -->
 <title>Research — Oscilla</title>
-<meta name="description" content="On-device AI research on Apple silicon: OS Inference, our own inference engine in research, and OSLO 1.5B, our first model, small enough to run on an iPhone 13.">
+<meta name="description" content="Oscilla’s research into making AI faster and leaner on personal devices: OS Inference, OS Draft, memory-efficient inference, hardware-aware execution and OSLO.">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Oscilla">
 <meta property="og:title" content="Research — Oscilla">
-<meta property="og:description" content="On-device AI research on Apple silicon: OS Inference, our own inference engine in research, and OSLO 1.5B, our first model, small enough to run on an iPhone 13.">
+<meta property="og:description" content="Oscilla’s research into making AI faster and leaner on personal devices: OS Inference, OS Draft, memory-efficient inference, hardware-aware execution and OSLO.">
 <meta property="og:url" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/research.html">
 <meta property="og:image" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@OscillaAI">
 <meta name="twitter:title" content="Research — Oscilla">
-<meta name="twitter:description" content="On-device AI research on Apple silicon: OS Inference, our own inference engine in research, and OSLO 1.5B, our first model, small enough to run on an iPhone 13.">
+<meta name="twitter:description" content="Oscilla’s research into making AI faster and leaner on personal devices: OS Inference, OS Draft, memory-efficient inference, hardware-aware execution and OSLO.">
 <meta name="twitter:image" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/og.png">
 <!-- /seo -->
 <meta name="color-scheme" content="dark">
@@ -29,14 +29,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="top__in">
     <a class="top__logo" href="index.html"><img src="assets/oscilla-lockup-dark.svg" alt="Oscilla" width="97" height="19"></a>
-    <nav aria-label="Primary"><a href="research.html" aria-current="page">Research</a><a href="products.html">Products</a><a href="changelog.html">Changelog</a><a href="about.html">About</a></nav>
+    <nav aria-label="Primary"><a href="research.html" aria-current="page">Research</a><a href="products.html">Products</a><a href="journal.html">Journal</a><a href="about.html">About</a></nav>
     <a class="btn btn--sm" href="download.html">Download</a>
   </div>
 </header>
@@ -45,35 +45,46 @@
 <div class="frame" id="top">
   <section class="hero hero--page">
     <p class="mono"><span><a href="index.html">Oscilla</a></span><span>Research</span></p>
-    <h1>Most AI models are built for the cloud. <span class="rest">We study what changes when an iPhone or a Mac is the target from the start.</span></h1>
-    <p class="lede">So far: one model released, one engine in research, and three articles published.</p>
+    <h1>Making intelligence more efficient. <span class="rest">On the devices people already own.</span></h1>
+    <p class="lede">Five lines of work. One has shipped; four are in progress. We publish what we measure, including what does not work.</p>
   </section>
   <div class="rule"></div>
   <div class="body">
     <aside class="index" aria-label="On this page">
       <div class="index__in">
         <p class="mono">On this page</p>
-        <a href="#problem"><span>01</span>The problem</a>
-        <a href="#approach"><span>02</span>Approach</a>
-        <a href="#oslo"><span>03</span>OSLO 1.5B</a>
-        <a href="#os-inference"><span>04</span>OS Inference</a>
-        <a href="#open-models"><span>05</span>Open models</a>
-        <a href="#published"><span>06</span>Published</a>
+        <a href="#initiatives"><span>01</span>Initiatives</a>
+        <a href="#problem"><span>02</span>The problem</a>
+        <a href="#approach"><span>03</span>Approach</a>
+        <a href="#benchmarks"><span>04</span>Benchmarks</a>
+        <a href="#publications"><span>05</span>Publications</a>
+        <a href="#open-models"><span>06</span>Open models</a>
       </div>
     </aside>
     <div class="secs">
+      <section class="sec" id="initiatives" aria-labelledby="initiatives-h">
+        <p class="mono sec__no"><b>01</b>Initiatives</p>
+        <h2 class="two" id="initiatives-h">What we are working on. <span class="rest">Each has its own page: the problem, the approach, and where it stands.</span></h2>
+        <div class="rows journal init sec__body">
+          <a href="research-os-inference.html"><span class="n">01</span><span class="n"><span class="status status--research">In development</span></span><h3>OS Inference<small>High-performance native inference for Apple silicon.</small></h3><span class="go">Open</span></a>
+          <a href="research-os-draft.html"><span class="n">02</span><span class="n"><span class="status status--research">Active research</span></span><h3>OS Draft<small>Universal, memory-efficient speculative drafting.</small></h3><span class="go">Open</span></a>
+          <a href="research-memory.html"><span class="n">03</span><span class="n"><span class="status status--research">Active research</span></span><h3>Memory-efficient inference<small>Running capable models inside the memory a device really has.</small></h3><span class="go">Open</span></a>
+          <a href="research-hardware.html"><span class="n">04</span><span class="n"><span class="status status--planned">Experimental</span></span><h3>Hardware-aware execution<small>Using the GPU and the Neural Engine for the work each does best.</small></h3><span class="go">Open</span></a>
+          <a href="research-oslo.html"><span class="n">05</span><span class="n"><span class="status">Previous work</span></span><h3>OSLO<small>Our first model, a small one built for the iPhone.</small></h3><span class="go">Open</span></a>
+        </div>
+      </section>
       <section class="sec" id="problem" aria-labelledby="problem-h">
-        <p class="mono sec__no"><b>01</b>The problem</p>
-        <h2 class="two" id="problem-h">A device is not a small data centre. <span class="rest">Things the cloud treats as tuning become the design.</span></h2>
+        <p class="mono sec__no"><b>02</b>The problem</p>
+        <h2 class="two" id="problem-h">A device is not a small data center. <span class="rest">Things the cloud treats as tuning become the design.</span></h2>
         <ol class="rows sec__body">
           <li><span class="n">1.1</span><h3>Memory</h3><p>The whole model has to fit beside everything else the device is doing.</p></li>
           <li><span class="n">1.2</span><h3>Speed</h3><p>A reply has to arrive fast enough to feel like a conversation.</p></li>
           <li><span class="n">1.3</span><h3>Battery and heat</h3><p>A phone has no fan, and nobody wants an answer that costs them their charge.</p></li>
-          <li><span class="n">1.4</span><h3>Context and quantisation</h3><p>How much the model can read at once, and how far its weights can be compressed.</p></li>
+          <li><span class="n">1.4</span><h3>Context and quantization</h3><p>How much the model can read at once, and how far its weights can be compressed.</p></li>
         </ol>
       </section>
       <section class="sec" id="approach" aria-labelledby="approach-h">
-        <p class="mono sec__no"><b>02</b>Approach</p>
+        <p class="mono sec__no"><b>03</b>Approach</p>
         <h2 class="two" id="approach-h">We work on the model, the software and the hardware together. <span class="rest">Parameter count alone does not decide how good on-device AI is.</span></h2>
         <ol class="rows sec__body">
           <li><span class="n">2.1</span><h3>The goal</h3><p>Not the largest cloud models at a fraction of their size. We want to know what makes a model useful when privacy, efficiency, responsiveness and accessibility are requirements.</p></li>
@@ -81,67 +92,40 @@
           <li><span class="n">2.3</span><h3>The system around the model</h3><p>A small model does more with memory, your files, voice and personal context around it. That is why the apps are part of the research.</p></li>
         </ol>
       </section>
-      <section class="sec" id="oslo" aria-labelledby="oslo-h">
-        <p class="mono sec__no"><b>03</b>OSLO 1.5B</p>
-        <h2 class="two" id="oslo-h">OSLO 1.5B is our first model. <span class="rest">Small on purpose, so it runs on an iPhone 13.</span></h2>
-        <div class="split sec__body" style="margin-top:clamp(36px,4vw,56px)">
-          <article class="card">
-            <div class="fig__bar mono"><span>Table 1</span><span class="status">Released</span></div>
-            <div class="card__body">
-              <dl class="kv" style="margin-top:0;border-top:0">
-                <div><dt>Type</dt><dd>Fine-tuned language model</dd></div>
-                <div><dt>Base</dt><dd>Qwen 2.5</dd></div>
-                <div><dt>Parameters</dt><dd>1.5 billion</dd></div>
-                <div><dt>Context window</dt><dd>32K</dd></div>
-                <div><dt>On device</dt><dd>About 1.63 GB</dd></div>
-                <div><dt>Runs on</dt><dd>iPhone 13 and newer</dd></div>
-                <div><dt>Released</dt><dd>9 October 2026</dd></div>
-              </dl>
-            </div>
-            <div class="fig__cap mono"><a href="https://huggingface.co/Oscilla/OSLO-1.5B-MLX-8bit">OSLO 1.5B on Hugging Face</a></div>
-          </article>
-          <div class="prose">
-            <p>Until OSLO, we built the software that runs other labs’ models. Making our own lets us study the trade-offs directly: fine-tuning, instruction following, quantisation, context, memory and tool use.</p>
-            <p>Starting small is deliberate. Supporting iPhone 13 and newer gives us a broad range of real hardware to learn from.</p>
-            <p>We have not published benchmarks for it. It is in the apps and on Hugging Face, so you can judge it by using it.</p>
-            <p><a class="link" href="https://www.oscilla.ai/blog/introducing-oslo-1.5b-our-first-model-built-for-local-ai">Read the introduction</a></p>
+      <section class="sec" id="benchmarks" aria-labelledby="benchmarks-h">
+        <p class="mono sec__no"><b>04</b>Benchmarks</p>
+        <h2 class="two" id="benchmarks-h">Our own numbers, with the method beside them. <span class="rest">We report what we measured, on what, and where it stops.</span></h2>
+        <figure class="fig sec__body bench">
+          <div class="fig__bar mono"><span>Fig. 1 · Draft, pending sign-off</span><span>Tokens per second, higher is better</span></div>
+          <div class="bench__in">
+            <div class="bench__row"><span class="mono">Stock MLX</span><span class="bench__bar" style="--w:82.6%"></span><b>381</b></div>
+            <div class="bench__row bench__row--us"><span class="mono">OS Inference</span><span class="bench__bar" style="--w:100%"></span><b>461</b></div>
           </div>
-        </div>
-      </section>
-      <section class="sec" id="os-inference" aria-labelledby="os-inference-h">
-        <p class="mono sec__no"><b>04</b>OS Inference</p>
-        <h2 class="two" id="os-inference-h">OS Inference is our own inference engine. <span class="rest">In research, and not released.</span></h2>
+          <figcaption class="fig__cap mono"><span>Qwen3-0.6B · 4-bit · M5 Pro · 512-token prompt</span><span>+21.1% throughput</span></figcaption>
+        </figure>
+        <div class="note-slot" style="margin-top:24px"><p class="mono">Draft · Not for publication yet</p><p>This is the reported clean Mac run. Before it goes public it needs formal sign-off and a written method: build versions, run count, warm-up, how tokens per second is measured, and the same test on other models and on iPhone.</p></div>
         <ol class="rows sec__body">
-          <li><span class="n">4.1</span><h3>What it is</h3><p>An engine for Apple silicon, with an emphasis on iPhone. The engine is the layer that actually runs a model on the chip.</p></li>
-          <li><span class="n">4.2</span><h3>Where things stand</h3><div><p>The apps run on MLX today. There is no release, no SDK and no published numbers.</p><span class="status status--research">In research</span></div></li>
-          <li><span class="n">4.3</span><h3>What we will publish</h3><p class="quote" style="margin-top:0">We will share results once we have measured them.</p></li>
+          <li><span class="n">4.1</span><h3>What we will claim</h3><p>A result on a named model, device and prompt, with the method written down.</p></li>
+          <li><span class="n">4.2</span><h3>What we will not claim</h3><p>That OS Inference is the fastest engine. One result on one machine does not show that.</p></li>
+          <li><span class="n">4.3</span><h3>Negative results</h3><p>Experiments that fail get written up too.</p></li>
         </ol>
       </section>
-      <section class="sec" id="open-models" aria-labelledby="open-models-h">
-        <p class="mono sec__no"><b>05</b>Open models</p>
-        <h2 class="two" id="open-models-h">OSLO is one model among 65. <span class="rest">The rest were trained by other labs, and that is the point.</span></h2>
-        <div class="lab sec__body">
-          <div class="prose">
-            <p>Open models let AI exist beyond one company’s servers. You can download one, keep it, and run it on hardware you control.</p>
-            <p>We prepare on-device builds of other labs’ open models and publish them on Hugging Face. Credit for each model stays with the lab that trained it.</p>
-            <p><a class="link" href="https://www.oscilla.ai/blog/why-open-models-matter-for-the-future-of-ai">Why open models matter</a></p>
-          </div>
-          <dl class="kv" style="margin-top:0">
-            <div><dt>In the apps</dt><dd>65 models, 15 families</dd></div>
-            <div><dt>Runtime</dt><dd>MLX on Apple silicon</dd></div>
-            <div><dt>Import</dt><dd>Compatible MLX models</dd></div>
-            <div><dt>Builds</dt><dd><a class="link" href="https://huggingface.co/Oscilla">huggingface.co/Oscilla</a></dd></div>
-          </dl>
-        </div>
-      </section>
-      <section class="sec" id="published" aria-labelledby="published-h">
-        <p class="mono sec__no"><b>06</b>Published</p>
-        <h2 class="two" id="published-h">What we have published. <span class="rest">Newest first.</span></h2>
+      <section class="sec" id="publications" aria-labelledby="publications-h">
+        <p class="mono sec__no"><b>05</b>Publications</p>
+        <h2 class="two" id="publications-h">What we have published. <span class="rest">Newest first.</span></h2>
         <div class="rows journal sec__body">
+          <a href="https://matthewfusco.dev/writing/oscilla-is-becoming-an-applied-ai-lab/"><span class="n">4 Dec 2026</span><span class="n">Lab note</span><h3>Oscilla is becoming an applied AI lab</h3><span class="go">Read</span></a>
           <a href="https://www.oscilla.ai/blog/inside-lfm3-liquid-ai-oscilla"><span class="n">30 Oct 2026</span><span class="n">Model release</span><h3>Inside LFM3: Liquid AI’s latest models come to Oscilla</h3><span class="go">Read</span></a>
           <a href="https://www.oscilla.ai/blog/introducing-oslo-1.5b-our-first-model-built-for-local-ai"><span class="n">9 Oct 2026</span><span class="n">Research</span><h3>Introducing OSLO 1.5B, our first model built for local AI</h3><span class="go">Read</span></a>
           <a href="https://www.oscilla.ai/blog/why-open-models-matter-for-the-future-of-ai"><span class="n">9 Oct 2026</span><span class="n">Essay</span><h3>Why open models matter for the future of AI</h3><span class="go">Read</span></a>
         </div>
+        <p class="more"><a class="link" href="journal.html">Everything in the Journal</a></p>
+      </section>
+      <section class="sec" id="open-models" aria-labelledby="open-models-h">
+        <p class="mono sec__no"><b>06</b>Open models</p>
+        <h2 class="two" id="open-models-h">Our work sits on open models. <span class="rest">65 in the apps, across 15 families. Most were trained by other labs.</span></h2>
+        <div class="prose sec__body"><p>Open models let AI exist beyond one company’s servers. You can download one, keep it, and run it on hardware you control.</p><p>We prepare on-device builds of other labs’ open models and publish them on Hugging Face. Credit for each model stays with the lab that trained it.</p></div>
+        <p class="more"><a class="link" href="https://www.oscilla.ai/blog/why-open-models-matter-for-the-future-of-ai">Why open models matter</a> &nbsp; <a class="link" href="https://huggingface.co/Oscilla">Our builds on Hugging Face</a></p>
       </section>
 
     </div>

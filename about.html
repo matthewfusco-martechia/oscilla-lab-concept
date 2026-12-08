@@ -29,14 +29,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="top__in">
     <a class="top__logo" href="index.html"><img src="assets/oscilla-lockup-dark.svg" alt="Oscilla" width="97" height="19"></a>
-    <nav aria-label="Primary"><a href="research.html">Research</a><a href="products.html">Products</a><a href="changelog.html">Changelog</a><a href="about.html" aria-current="page">About</a></nav>
+    <nav aria-label="Primary"><a href="research.html">Research</a><a href="products.html">Products</a><a href="journal.html">Journal</a><a href="about.html" aria-current="page">About</a></nav>
     <a class="btn btn--sm" href="download.html">Download</a>
   </div>
 </header>
@@ -46,47 +46,50 @@
   <section class="hero hero--page">
     <p class="mono"><span><a href="index.html">Oscilla</a></span><span>About</span></p>
     <h1>Our mission is to push the limits of local intelligence.</h1>
-    <p class="lede">We research, develop, and build technologies that advance AI on personal devices. What we learn through research, we bring to life through products you can use.</p>
+    <p class="lede">Oscilla is an independent applied AI lab researching and developing technologies that advance intelligence on personal devices.</p>
   </section>
+  <div class="rule"></div>
+  <dl class="spec">
+    <div><dt>Founded</dt><dd>October 2025</dd></div>
+    <div><dt>Based in</dt><dd>Washington, DC</dd></div>
+    <div><dt>Shipped</dt><dd>2 apps, 1 model</dd></div>
+    <div><dt>App Store rating</dt><dd>4.6 of 5</dd></div>
+  </dl>
   <div class="rule"></div>
   <div class="body">
     <aside class="index" aria-label="On this page">
       <div class="index__in">
         <p class="mono">On this page</p>
-        <a href="#mission"><span>01</span>Mission</a>
-        <a href="#how"><span>02</span>How we work</a>
-        <a href="#principles"><span>03</span>Principles</a>
+        <a href="#why"><span>01</span>Why we exist</a>
+        <a href="#what"><span>02</span>What we do</a>
+        <a href="#beliefs"><span>03</span>What we believe</a>
         <a href="#story"><span>04</span>Story so far</a>
-        <a href="#founder"><span>05</span>Founder</a>
+        <a href="#next"><span>05</span>What is next</a>
         <a href="#contact"><span>06</span>Contact</a>
       </div>
     </aside>
     <div class="secs">
-      <section class="sec" id="mission" aria-labelledby="mission-h">
-        <p class="mono sec__no"><b>01</b>Mission</p>
-        <h2 class="two" id="mission-h">Capable AI, without giving up control of your data. <span class="rest">That is the belief Oscilla was founded on.</span></h2>
-        <div class="prose sec__body">
-          <p>Your data is already on your phone and your laptop. If the model runs there too, your data can stay where it is.</p>
-          <p>So the mission comes down to one question: how far can intelligence go on the devices people already own? Every project at Oscilla is an attempt to move that answer further.</p>
-          <p>We are a small, independent lab in Washington, DC, founded in October 2025.</p>
+      <section class="sec" id="why" aria-labelledby="why-h">
+        <p class="mono sec__no"><b>01</b>Why we exist</p>
+        <h2 class="two" id="why-h">Capable AI, without giving up control of your data. <span class="rest">That is the belief Oscilla was founded on.</span></h2>
+        <div class="prose sec__body"><p>Your data is already on your phone and your laptop. If the model runs there too, your data can stay where it is.</p><p>Most of the industry is building larger models in larger data centers. We work in the other direction, on one question: how far can intelligence go on the devices people already own?</p></div>
+      </section>
+      <section class="sec" id="what" aria-labelledby="what-h">
+        <p class="mono sec__no"><b>02</b>What we do</p>
+        <h2 class="two" id="what-h">Research, engineer, ship. <span class="rest">Each one feeds the next.</span></h2>
+        <div class="three sec__body">
+          <article class="card"><div class="fig__bar mono"><span>01</span><span>Research</span></div><div class="card__body"><h3>We study the limits.</h3><p>What holds a model back on a phone or a laptop: memory, speed, battery and heat.</p></div><div class="fig__cap mono"><a href="research.html">Research</a></div></article>
+          <article class="card"><div class="fig__bar mono"><span>02</span><span>Engineer</span></div><div class="card__body"><h3>We build our own technology.</h3><p>OS Inference, our engine, is in development. OSLO 1.5B, our first model, is released.</p></div><div class="fig__cap mono"><a href="research-os-inference.html">OS Inference</a></div></article>
+          <article class="card"><div class="fig__bar mono"><span>03</span><span>Ship</span></div><div class="card__body"><h3>We put it in your hands.</h3><p>Everything we finish goes into free apps for iPhone and Mac.</p></div><div class="fig__cap mono"><a href="products.html">Products</a></div></article>
         </div>
       </section>
-      <section class="sec" id="how" aria-labelledby="how-h">
-        <p class="mono sec__no"><b>02</b>How we work</p>
-        <h2 class="two" id="how-h">Research, develop, build. <span class="rest">Each one feeds the next.</span></h2>
-        <ol class="rows sec__body">
-          <li><span class="n">2.1</span><h3>Research</h3><p>We study what holds a model back on a phone or a laptop: memory, speed, battery and heat. <a class="link" href="research.html">Research</a></p></li>
-          <li><span class="n">2.2</span><h3>Develop</h3><p>We turn what we learn into our own technology. OSLO 1.5B, our first model, is released. OS Inference, our engine, is in research.</p></li>
-          <li><span class="n">2.3</span><h3>Build</h3><p>Everything we finish goes into free apps for iPhone and Mac, so you can try it yourself. <a class="link" href="products.html">Products</a></p></li>
-        </ol>
-      </section>
-      <section class="sec" id="principles" aria-labelledby="principles-h">
-        <p class="mono sec__no"><b>03</b>Principles</p>
-        <h2 class="two" id="principles-h">Four things we hold to.</h2>
+      <section class="sec" id="beliefs" aria-labelledby="beliefs-h">
+        <p class="mono sec__no"><b>03</b>What we believe</p>
+        <h2 class="two" id="beliefs-h">Four things we hold to.</h2>
         <ol class="rows sec__body">
           <li><span class="n">3.1</span><h3>Intelligence should run where your data already is.</h3><p>A model on the device can work with it right there.</p></li>
           <li><span class="n">3.2</span><h3>The hardware people own is more capable than it is given credit for.</h3><p>How much more is what we study.</p></li>
-          <li><span class="n">3.3</span><h3>Software you depend on should not meter you.</h3><p>The apps are free, with no subscription.</p></li>
+          <li><span class="n">3.3</span><h3>Local intelligence should be accessible.</h3><p>The core apps are free.</p></li>
           <li><span class="n">3.4</span><h3>You should choose your own models.</h3><p>The library is open, and you can import others.</p></li>
         </ol>
       </section>
@@ -98,20 +101,22 @@
           <li><time datetime="2026-04">Apr 2026</time><h3>First, the app</h3><p>Oscilla for iOS: find an open model, download it and talk to it, all on the phone.</p></li>
           <li><time datetime="2026-10-09">9 Oct 2026</time><h3>Across devices, and into the model</h3><p>Version 2 brings the Mac app, OS Bridge, and OSLO 1.5B, our first model. <a class="link" href="https://www.oscilla.ai/blog/introducing-oslo-1.5b-our-first-model-built-for-local-ai">Article</a></p></li>
           <li><time datetime="2026-10-30">30 Oct 2026</time><h3>The library keeps moving</h3><p>Two of Liquid AI’s LFM3 models arrive three days after their release. <a class="link" href="https://www.oscilla.ai/blog/inside-lfm3-liquid-ai-oscilla">Article</a></p></li>
-          <li class="now"><time>Now</time><h3>Next, the engine</h3><p>OS Inference, the layer that runs a model on the chip. In research, not released. <a class="link" href="research.html#os-inference">About the research</a></p></li>
+          <li class="now"><time>Now</time><h3>Next, the engine</h3><p>OS Inference, the layer that runs a model on the chip. In development, not released. <a class="link" href="research-os-inference.html">About the research</a></p></li>
         </ol>
         <p class="more"><a class="link" href="changelog.html">Every release, in the changelog</a></p>
       </section>
-      <section class="sec" id="founder" aria-labelledby="founder-h">
-        <p class="mono sec__no"><b>05</b>Founder</p>
-        <h2 class="two" id="founder-h">Matthew Fusco. <span class="rest">Founder, Washington, DC.</span></h2>
+      <section class="sec" id="next" aria-labelledby="next-h">
+        <p class="mono sec__no"><b>05</b>What is next</p>
+        <h2 class="two" id="next-h">Where the lab is heading.</h2>
+        <ol class="rows sec__body">
+          <li><span class="n">Now</span><h3>OS Inference</h3><p>Keep building the engine, and publish each result with its method. <span class="status status--research">In development</span></p></li>
+          <li><span class="n">Now</span><h3>OS Draft</h3><p>Find out whether speculative drafting can be made to fit a phone. <span class="status status--research">Active research</span></p></li>
+          <li><span class="n">Next</span><h3>Research into the apps</h3><p>Faster inference and better local models reach the apps as they are ready.</p></li>
+          <li><span class="n">Later</span><h3>More models</h3><p>OSLO may become a family. Nothing is scheduled.</p></li>
+        </ol>
         <div class="lab sec__body">
-          <div class="note-slot"><p class="mono">Founder’s note</p><p>A short note in the first person goes here: why Oscilla exists and what the lab is trying to find out. About 80 words.</p></div>
-          <dl class="kv" style="margin-top:0">
-            <div><dt>Role</dt><dd>Founder</dd></div>
-            <div><dt>Since</dt><dd>October 2025</dd></div>
-            <div><dt>Location</dt><dd>Washington, DC</dd></div>
-          </dl>
+          <div><h3 class="sub">How we sustain the work</h3><p>We believe local intelligence should be accessible. Oscilla’s core application experience is currently free, allowing more people to explore and benefit from on-device AI.</p><p>As our research and technology evolve, we are exploring ways to sustainably support our work while continuing to make local intelligence accessible.</p></div>
+          <dl class="kv" style="margin-top:0"><div><dt>Core apps</dt><dd>Free</dd></div><div><dt>Exploring</dt><dd>Developer access to our engine</dd></div><div><dt>Exploring</dt><dd>Tools and support for teams</dd></div><div><dt>Decided</dt><dd>Nothing yet</dd></div></dl>
         </div>
       </section>
       <section class="sec" id="contact" aria-labelledby="contact-h">

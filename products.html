@@ -29,14 +29,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="top__in">
     <a class="top__logo" href="index.html"><img src="assets/oscilla-lockup-dark.svg" alt="Oscilla" width="97" height="19"></a>
-    <nav aria-label="Primary"><a href="research.html">Research</a><a href="products.html" aria-current="page">Products</a><a href="changelog.html">Changelog</a><a href="about.html">About</a></nav>
+    <nav aria-label="Primary"><a href="research.html">Research</a><a href="products.html" aria-current="page">Products</a><a href="journal.html">Journal</a><a href="about.html">About</a></nav>
     <a class="btn btn--sm" href="download.html">Download</a>
   </div>
 </header>
@@ -58,6 +58,8 @@
         <a href="#bridge"><span>03</span>OS Bridge</a>
         <a href="#library"><span>04</span>Model library</a>
         <a href="#features"><span>05</span>Features</a>
+        <a href="#difference"><span>06</span>What is different</a>
+        <a href="#privacy"><span>07</span>What leaves the device</a>
       </div>
     </aside>
     <div class="secs">
@@ -129,6 +131,27 @@
         <p class="more"><a class="link" href="changelog.html">Every release, in the changelog</a></p>
       </section>
 
+      <section class="sec" id="difference" aria-labelledby="difference-h">
+        <p class="mono sec__no"><b>06</b>What is different</p>
+        <h2 class="two" id="difference-h">Why Oscilla. <span class="rest">Three things other ways of running local models do not give you together.</span></h2>
+        <ol class="rows sec__body">
+          <li><span class="n">6.1</span><h3>Your phone and your Mac, as one</h3><p>OS Bridge lets the iPhone use the Mac’s larger models, Projects and Assistants.</p></li>
+          <li><span class="n">6.2</span><h3>Built by the people doing the research</h3><p>The apps are where our engine and model work lands, and where we see what falls short.</p></li>
+          <li><span class="n">6.3</span><h3>Free, with no account</h3><p>No subscription and no sign-up for the local features.</p></li>
+        </ol>
+      </section>
+      <section class="sec" id="privacy" aria-labelledby="privacy-h">
+        <p class="mono sec__no"><b>07</b>What leaves the device</p>
+        <h2 class="two" id="privacy-h">Local by default. <span class="rest">Here is exactly when something leaves your device.</span></h2>
+        <ol class="rows sec__body">
+          <li><span class="n">Stays</span><h3>Local models</h3><p>Conversations, memory and inference with a local model stay on your device. They are not stored on our servers.</p></li>
+          <li><span class="n">Stays</span><h3>OS Bridge</h3><p>Runs over your own local network. Processing stays on your Mac.</p></li>
+          <li><span class="n">Leaves</span><h3>Model downloads</h3><p>Models come from Hugging Face, which sees the download request.</p></li>
+          <li><span class="n">Optional</span><h3>Web search</h3><p>If you connect a search provider with your own key, your search goes to that provider.</p></li>
+          <li><span class="n">Optional</span><h3>Cloud models</h3><p>If you add your own key for a cloud model, those conversations go to that provider.</p></li>
+        </ol>
+        <div class="note-slot sec__body"><p class="mono">Draft · Please confirm</p><p>I wrote this from the privacy policy and the release notes. Check each line against how the apps really behave before it is published.</p></div>
+      </section>
     </div>
   </div>
   <div class="rule"></div>
