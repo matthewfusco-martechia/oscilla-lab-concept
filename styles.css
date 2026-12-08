@@ -773,3 +773,29 @@ p{color:var(--soft)}
 @media (max-width:1000px){.arc,.qs--4w,.loop2{grid-template-columns:1fr}.loop2>div+div{border-left:0;border-top:1px solid var(--line)}}
 .pull .m{color:var(--mute)}.pull .link{display:inline-flex}
 .pull cite{display:flex;align-items:center;gap:8px}.pull__face{width:40px;height:40px;border-radius:50%;object-fit:cover;margin-right:6px;filter:grayscale(1)}
+
+/* journal article */
+.art{max-width:760px;margin:0 auto;padding:96px var(--pad) 0}
+.art__h{padding-bottom:40px;border-bottom:1px solid var(--line)}
+.art__h .crumbs{font-size:11px;color:var(--mute);margin-bottom:22px}
+.art__h .crumbs a:hover{color:var(--ink)}
+.art__h h1{font-size:48px;max-width:none}
+.art__dek{font-size:18px;line-height:1.5;margin-top:18px;color:var(--soft)}
+.art__by{display:flex;align-items:center;gap:10px;margin-top:28px}
+.art__by .mono{font-size:11px;color:var(--mute)}
+.art__cover{margin:40px 0 0;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.art__body{padding-top:40px;font-size:17px;line-height:1.7}
+.art__body p{color:#2b2725;margin:0 0 22px}
+.art__body h2{font-size:26px;font-weight:400;letter-spacing:-.02em;line-height:1.25;margin:48px 0 16px}
+.art__body ul{margin:0 0 22px 20px;color:#2b2725}
+.art__body li{margin-bottom:8px}
+.art__body a{border-bottom:1px solid var(--line2)}
+.art__body strong{font-weight:500;color:var(--ink)}
+.art__body .fig{margin:32px 0}
+.art__body .tbl{width:100%;border-collapse:collapse;font-size:14px;background:var(--paper);border:1px solid var(--line)}
+.art__body .tbl th{font-family:var(--mono);font-size:10.5px;font-weight:400;text-transform:uppercase;color:var(--mute);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+.art__body .tbl td{padding:11px 14px;border-bottom:1px solid var(--line);line-height:1.4}
+.art__body .fig__bar,.art__body .fig__cap{font-size:10.5px;color:var(--mute);padding:10px 0;line-height:1.5}
+.art__f{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:11px;color:var(--mute);display:flex;gap:6px;flex-wrap:wrap}
+.art__f a{color:var(--ink)}
+@media (max-width:1000px){.art{padding-top:56px}.art__h h1{font-size:34px}.art__body{font-size:16px}}
