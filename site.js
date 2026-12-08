@@ -231,16 +231,3 @@
   })});
 })();
 
-/* light / dark toggle */
-(() => {
-  const root = document.documentElement;
-  const sync = () => document.querySelectorAll('.theme').forEach(b =>
-    b.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'));
-  document.querySelectorAll('.theme').forEach(b => b.addEventListener('click', () => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('oscilla-theme', next); } catch (e) {}
-    sync();
-  }));
-  sync();
-})();

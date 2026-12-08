@@ -803,31 +803,4 @@ p{color:var(--soft)}
 .art__back:hover{color:var(--ink);border-color:var(--ink)}
 .art__h .art__back + .crumbs{display:block}
 
-/* dark theme */
-[data-theme=dark]{
-  --bg:#0e0b0a; --paper:#171312; --ink:#f4f2f0; --mute:rgba(244,242,240,.5); --soft:rgba(244,242,240,.68);
-  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.15); --tint:#1a1615;
-  --on-ink:#0e0b0a; --hdr:rgba(14,11,10,.97);
-  color-scheme:dark;
-}
-[data-theme=dark] .hdr .on-light{display:none}
-[data-theme=dark] .hdr .on-dark{display:block}
-[data-theme=dark] .dl__shot img,[data-theme=dark] .pr__s img{filter:none}
-.theme{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:6px;color:inherit;margin-left:auto;margin-right:10px;transition:border-color .2s,background .2s}
-.theme:hover{border-color:currentColor}
-.theme svg{width:15px;height:15px}
-.theme .moon{display:none}
-[data-theme=dark] .theme .sun{display:none}
-[data-theme=dark] .theme .moon{display:block}
-.hdr.is-dark .theme{border-color:rgba(255,255,255,.2)}
-.hdr .theme + .btn{margin-left:0}
-.hdr .theme{margin-right:-24px}
 
-/* dark theme: sections that are black in light mode turn white */
-[data-theme=dark] .dark{filter:invert(1) hue-rotate(180deg)}
-[data-theme=dark] .dark img,[data-theme=dark] .dark video,[data-theme=dark] .dark .phone,[data-theme=dark] .dark .shot{filter:invert(1) hue-rotate(180deg)}
-[data-theme=dark] .stack svg{filter:invert(1) hue-rotate(180deg)}
-[data-theme=dark] .hdr.is-dark{background:var(--hdr);color:var(--ink);border-color:var(--line)}
-[data-theme=dark] .hdr.is-dark .frame{border-color:var(--line)}
-[data-theme=dark] .hdr.is-dark .btn--dark{background:var(--ink);color:var(--on-ink)}
-[data-theme=dark] .hdr.is-dark nav a:hover{background:rgba(255,255,255,.08)}
