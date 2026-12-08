@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Introducing OSLO 1.5B, Our First Model Built for Local AI — Oscilla Journal</title>
+<meta name="description" content="Our first fine-tuned language model, and the beginning of a broader effort to build AI around personal devices.">
+<!-- seo -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://matthewfusco-martechia.github.io/oscilla-lab-concept/journal/introducing-oslo/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Oscilla">
+<meta property="og:title" content="Introducing OSLO 1.5B, Our First Model Built for Local AI — Oscilla Journal">
+<meta property="og:description" content="Our first fine-tuned language model, and the beginning of a broader effort to build AI around personal devices.">
+<meta property="og:url" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/journal/introducing-oslo/">
+<meta property="og:image" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/og/introducing-oslo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Introducing OSLO 1.5B, Our First Model Built for Local AI — Oscilla Journal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Introducing OSLO 1.5B, Our First Model Built for Local AI — Oscilla Journal">
+<meta name="twitter:description" content="Our first fine-tuned language model, and the beginning of a broader effort to build AI around personal devices.">
+<meta name="twitter:image" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/og/introducing-oslo.png">
+<meta name="twitter:site" content="@OscillaAI">
+<meta property="article:published_time" content="2026-10-09">
+<meta property="article:author" content="Matthew Fusco">
+<meta name="author" content="Matthew Fusco">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Introducing OSLO 1.5B, Our First Model Built for Local AI", "description": "Our first fine-tuned language model, and the beginning of a broader effort to build AI around personal devices.", "image": "https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/og/introducing-oslo.png", "datePublished": "2026-10-09", "url": "https://matthewfusco-martechia.github.io/oscilla-lab-concept/journal/introducing-oslo/", "author": {"@type": "Person", "name": "Matthew Fusco"}, "publisher": {"@type": "Organization", "name": "Oscilla", "logo": {"@type": "ImageObject", "url": "https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/apple-touch-icon.png"}}}</script>
+<!-- /seo -->
+<meta name="theme-color" content="#fafafa">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=50">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" id="hdr">
+  <div class="frame in">
+    <a class="logo" href="../../" aria-label="Oscilla, home">
+      <img class="on-light" src="../../assets/oscilla-lockup-light.svg" alt="Oscilla">
+      <img class="on-dark" src="../../assets/oscilla-lockup-dark.svg" alt="">
+    </a>
+    <nav aria-label="Primary">
+      <a href="../../research/">Research</a>
+      <a href="../../products/">Products</a>
+      <a href="../../journal/">Journal</a>
+      <a href="../../changelog/">Changelog</a>
+      <a href="../../about/">About</a>
+    </nav>
+    <a class="btn btn--dark" href="../../download/">Download</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section>
+  <div class="frame">
+    <article class="art">
+      <header class="art__h">
+        <a class="art__back mono rv" href="../../journal/">← Back to Journal</a>
+        <p class="mono crumbs rv"><a href="../../journal/">Journal</a> / Research</p>
+        <h1 class="rv">Introducing OSLO 1.5B, Our First Model Built for Local AI</h1>
+        <p class="art__dek rv">Our first fine-tuned language model, and the beginning of a broader effort to build AI around personal devices.</p>
+        <div class="art__by rv"><img class="pull__face" src="../../assets/people/matthew-fusco.jpg" alt=""><span class="mono">Matthew Fusco · <time datetime="2026-10-09">9 October 2026</time></span></div>
+      </header>
+      <figure class="art__cover rv"><img src="../../assets/journal/introducing-oslo.png" alt=""></figure>
+      <div class="art__body">
+<p>Today, Oscilla is introducing <strong>OSLO 1.5B</strong>, our first fine-tuned language model and the beginning of a broader effort to explore how artificial intelligence can be developed specifically for the devices people already own.</p>
+<p>Built on Qwen 2.5, OSLO 1.5B is a compact language model designed for responsive, everyday use on consumer hardware. With 1.5 billion parameters, a 32K context window, and an on-device footprint of approximately 1.63 GB, OSLO is designed to run locally on iPhone 13 and newer, bringing capable AI to devices already in people's hands.</p>
+<p>This release represents an important expansion of Oscilla's work in local AI. Until now, our focus has been on building the software that makes it easier to run and interact with open models across Apple devices. With OSLO, we are extending that work into model development itself, allowing us to better understand, optimize, and build the intelligence that powers the experiences we create.</p>
+<h2>Why we're building models</h2>
+<p>Local AI is moving beyond a technical experiment toward a practical way of computing. Consumer hardware continues to improve, open models are becoming smaller and more capable, and the gap between what can run in the cloud and what can run locally continues to narrow. This shift creates an opportunity to rethink how AI models are developed, not simply where they run.</p>
+<p>Most language models are developed with cloud infrastructure in mind, where large amounts of memory and computing power are readily available. Running those same models locally introduces a different set of constraints. Memory consumption, inference speed, battery life, thermal performance, context length, and quantization become central considerations rather than secondary optimizations.</p>
+<p>Developing OSLO allows us to study those tradeoffs directly and begin shaping model behavior around the realities of local hardware. Instead of treating a model as a fixed component, we can explore how its architecture, training, and optimization should evolve when an iPhone or Mac is the intended environment from the beginning.</p>
+<p>Our goal is not to replicate the largest cloud models at a fraction of their size. It is to better understand what makes a model genuinely useful when privacy, efficiency, responsiveness, and accessibility are fundamental requirements.</p>
+<h2>Designed for the local environment</h2>
+<p>OSLO 1.5B was intentionally developed as a lightweight model. At 1.5 billion parameters and approximately 1.63 GB, it is designed to make local inference practical on hardware that millions of people already own. Support for a 32K context window also allows the model to work with longer conversations and larger amounts of information while maintaining a compact footprint.</p>
+<p>Starting with a smaller model is a deliberate choice. We believe the future of local AI will depend not only on increasingly capable models, but on making those capabilities available across a wide range of consumer devices. Supporting iPhone 13 and newer gives us a broad hardware baseline for understanding real-world performance and improving how models operate across different generations of hardware.</p>
+<p>Model size, however, is only one part of the equation. A compact model can become considerably more useful when integrated into a broader system that provides capabilities beyond its underlying weights. Within Oscilla, models can work alongside persistent memory, user-provided files, personal context, voice, and device integrations to support experiences that would otherwise require a much larger model.</p>
+<p>This relationship between the model and its surrounding environment is central to our approach. We believe the quality of on-device AI will increasingly depend on how effectively models, software, and hardware work together, rather than on parameter count alone.</p>
+<h2>Building the full local AI stack</h2>
+<p>Oscilla was founded on the belief that people should be able to use capable artificial intelligence without giving up control of their data or relying entirely on remote infrastructure. That principle has guided our development of tools that allow people to run open models directly on their devices, interact with local information, and create personalized AI experiences.</p>
+<p>OSLO extends that mission beyond the application layer and into the models themselves.</p>
+<p>Working with existing open models has given us valuable insight into how AI performs once it reaches a device. Developing our own fine-tuned models provides a deeper understanding of the processes that shape that performance, including fine-tuning, instruction following, quantization, context management, memory requirements, and tool use.</p>
+<p>More importantly, it creates a closer development loop between the model, the hardware, and the application. We can evaluate where OSLO performs well, identify its limitations, explore how different configurations affect performance, and improve the software surrounding it in response. Changes to the model can inform product development, while insights from the product can guide future model improvements.</p>
+<p>This approach also gives us greater flexibility to investigate capabilities designed specifically for local use. Rather than adapting every experience to the behavior of a third-party model, we can begin developing models with a clearer understanding of the tasks, integrations, and constraints they are intended to support.</p>
+<p>Over time, we expect that relationship to play an increasingly important role in how Oscilla evolves across iOS and macOS.</p>
+<h2>The beginning of the OSLO family</h2>
+<p>OSLO 1.5B is our first step toward what we intend to become a broader family of models developed with local computing in mind. We do not believe a single model will be ideal for every device or use case. Different hardware has different capabilities, and different tasks benefit from different approaches to model size, architecture, and specialization.</p>
+<p>Future development may explore additional model sizes, multimodal capabilities, stronger tool use, more efficient quantization, improved context handling, and models optimized for particular devices or tasks. Each of these areas presents an opportunity to better understand how intelligence can operate efficiently and effectively without depending on cloud infrastructure.</p>
+<p>The initial release is as much a research milestone as it is a product milestone. We plan to continue evaluating OSLO across supported hardware, studying its performance, and using those findings to improve future iterations. The lessons we learn will also influence the broader Oscilla platform, from inference and memory management to how models interact with tools, files, and other device capabilities.</p>
+<h2>What comes next</h2>
+<p>With OSLO, we are beginning a longer effort to build AI around the capabilities of personal devices rather than the infrastructure of remote data centers. Our focus remains on making local intelligence more capable, accessible, and useful while preserving the privacy and control that make on-device computing valuable.</p>
+<p>There is still a great deal to learn about how models should be designed for this environment. OSLO 1.5B gives us a foundation to explore those questions directly and apply what we discover across the entire Oscilla experience.</p>
+<p>Until now, we have focused on building the software that brings local AI to people. With OSLO, we are beginning to build the intelligence behind it.</p>
+<p><strong>This is the beginning of OSLO, and the next chapter of Oscilla.</strong></p>
+      </div>
+      <footer class="art__f mono"><a href="../../journal/">All entries →</a></footer>
+    </article>
+    <div class="gap" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="dark cta" id="download" data-dark>
+  <div class="frame">
+    <h2 class="rv">Ready to run AI on your own device?</h2>
+    <div class="rv">
+      <p>Free for iPhone and Mac. No subscription, no purchase, no app-imposed rate limits.</p>
+      <div class="ctas">
+        <a class="btn btn--white" href="https://apps.apple.com/us/app/oscilla-local-ai/id6759628356">Download for iPhone</a>
+        <a class="btn btn--ghost" href="https://release.oscilla.ai/macos-latest">Download for Mac</a>
+      </div>
+      <p class="mono" style="font-size:11px;margin-top:16px">iOS 26 or later · macOS 26 or later, Apple silicon</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="dark ftr" data-dark>
+  <div class="frame">
+    <div class="cols">
+      <div class="brand"><img src="../../assets/oscilla-lockup-dark.svg" alt="Oscilla"><p>An independent applied AI lab researching and developing technologies that advance intelligence on personal devices.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="../../research/">Research</a></li><li><a href="../../products/">Products</a></li><li><a href="../../journal/">Journal</a></li><li><a href="../../about/">About the lab</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="../../changelog/">Changelog</a></li><li><a href="https://huggingface.co/Oscilla">Hugging Face</a></li><li><a href="../../download/">Download</a></li><li><a href="mailto:contact@oscilla.ai">Contact</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="https://www.oscilla.ai/privacy-policy">Privacy Policy</a></li><li><a href="https://www.oscilla.ai/terms-of-service">Terms of Service</a></li></ul></div>
+    </div>
+    <div class="word" aria-hidden="true"><span class="word__base">OSCILLA</span><span class="word__lit">OSCILLA</span></div>
+    <div class="legal"><span>© 2026 Oscilla · Washington, DC</span><div><a href="https://x.com/OscillaAI">X</a><a href="https://www.linkedin.com/company/oscilla-ai/">LinkedIn</a><a href="https://huggingface.co/Oscilla">Hugging Face</a></div></div>
+  </div>
+</footer>
+
+<script src="../../site.js?v=16"></script>
+</body>
+</html>

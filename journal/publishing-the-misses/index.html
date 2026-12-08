@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Why we publish the results that went the wrong way — Oscilla Journal</title>
+<meta name="description" content="How the lab reports its work: one setup at a time, with the method, and with the misses left in.">
+<!-- seo -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://matthewfusco-martechia.github.io/oscilla-lab-concept/journal/publishing-the-misses/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Oscilla">
+<meta property="og:title" content="Why we publish the results that went the wrong way — Oscilla Journal">
+<meta property="og:description" content="How the lab reports its work: one setup at a time, with the method, and with the misses left in.">
+<meta property="og:url" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/journal/publishing-the-misses/">
+<meta property="og:image" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/og/publishing-the-misses.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why we publish the results that went the wrong way — Oscilla Journal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why we publish the results that went the wrong way — Oscilla Journal">
+<meta name="twitter:description" content="How the lab reports its work: one setup at a time, with the method, and with the misses left in.">
+<meta name="twitter:image" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/og/publishing-the-misses.png">
+<meta name="twitter:site" content="@OscillaAI">
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:author" content="Matthew Fusco">
+<meta name="author" content="Matthew Fusco">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why we publish the results that went the wrong way", "description": "How the lab reports its work: one setup at a time, with the method, and with the misses left in.", "image": "https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/og/publishing-the-misses.png", "datePublished": "2026-12-08", "url": "https://matthewfusco-martechia.github.io/oscilla-lab-concept/journal/publishing-the-misses/", "author": {"@type": "Person", "name": "Matthew Fusco"}, "publisher": {"@type": "Organization", "name": "Oscilla", "logo": {"@type": "ImageObject", "url": "https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/apple-touch-icon.png"}}}</script>
+<!-- /seo -->
+<meta name="theme-color" content="#fafafa">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=50">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" id="hdr">
+  <div class="frame in">
+    <a class="logo" href="../../" aria-label="Oscilla, home">
+      <img class="on-light" src="../../assets/oscilla-lockup-light.svg" alt="Oscilla">
+      <img class="on-dark" src="../../assets/oscilla-lockup-dark.svg" alt="">
+    </a>
+    <nav aria-label="Primary">
+      <a href="../../research/">Research</a>
+      <a href="../../products/">Products</a>
+      <a href="../../journal/">Journal</a>
+      <a href="../../changelog/">Changelog</a>
+      <a href="../../about/">About</a>
+    </nav>
+    <a class="btn btn--dark" href="../../download/">Download</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section>
+  <div class="frame">
+    <article class="art">
+      <header class="art__h">
+        <a class="art__back mono rv" href="../../journal/">← Back to Journal</a>
+        <p class="mono crumbs rv"><a href="../../journal/">Journal</a> / Perspective</p>
+        <h1 class="rv">Why we publish the results that went the wrong way</h1>
+        <p class="art__dek rv">How the lab reports its work: one setup at a time, with the method, and with the misses left in.</p>
+        <div class="art__by rv"><img class="pull__face" src="../../assets/people/matthew-fusco.jpg" alt=""><span class="mono">Matthew Fusco · <time datetime="2026-12-08">8 December 2026</time></span></div>
+      </header>
+      
+      <div class="art__body">
+<p>The first table we published shows our engine running slower than the thing it is meant to improve on. That was on purpose.</p>
+<p>Without speculation, OS Inference is 3 to 4 percent slower than stock MLX Swift on a Mac mini M4. With speculation it is 2.31× faster on a repetitive synthetic prompt, and no faster at all on ordinary chat. If we had published only the 2.31×, it would have been true and misleading at the same time.</p>
+<figure class="jf"><div class="jf__h"><span>The same experiment, two ways</span><span>Measured</span></div><div class="jf__b"><div class="jsplit"><div class="jsplit__one"><span>What a headline would say</span><b>2.31×</b><em>faster</em></div><div class="jsplit__all"><span>What we measured</span><svg viewBox="0 0 720 180" role="img" aria-label="Decode speed relative to stock MLX Swift"><line x1="230.0" x2="230.0" y1="20" y2="152" stroke="rgba(14,11,10,.12)" /><text x="230.0" y="170" text-anchor="middle">0×</text><line x1="316.0" x2="316.0" y1="20" y2="152" stroke="rgba(14,11,10,.12)" /><text x="316.0" y="170" text-anchor="middle">0.5×</text><line x1="402.0" x2="402.0" y1="20" y2="152" stroke="rgba(14,11,10,.12)" /><text x="402.0" y="170" text-anchor="middle">1×</text><line x1="488.0" x2="488.0" y1="20" y2="152" stroke="rgba(14,11,10,.12)" /><text x="488.0" y="170" text-anchor="middle">1.5×</text><line x1="574.0" x2="574.0" y1="20" y2="152" stroke="rgba(14,11,10,.12)" /><text x="574.0" y="170" text-anchor="middle">2×</text><line x1="660.0" x2="660.0" y1="20" y2="152" stroke="rgba(14,11,10,.12)" /><text x="660.0" y="170" text-anchor="middle">2.5×</text><line x1="402.0" x2="402.0" y1="12" y2="152" stroke="#0e0b0a" stroke-dasharray="3 3"/><text x="408.0" y="20" class="ink">Stock MLX Swift = 1.00×</text><g class="bar"><title>Why we publish the results that went the wrong way — Oscilla Journal</title><rect x="10" y="28" width="710" height="26" fill="transparent"/><text x="216" y="45.0" text-anchor="end" class="ink">Plain decode</text><rect x="230" y="34" width="166.8" height="14" rx="3" fill="#0e0b0a"/><text x="404.8" y="45.0" class="ink">0.97×</text></g><g class="bar"><title>Why we publish the results that went the wrong way — Oscilla Journal</title><rect x="10" y="58" width="710" height="26" fill="transparent"/><text x="216" y="75.0" text-anchor="end" class="ink">Speculation, width 8</text><rect x="230" y="64" width="387.0" height="14" rx="3" fill="#0e0b0a"/><text x="625.0" y="75.0" class="ink">2.25×</text></g><g class="bar"><title>Why we publish the results that went the wrong way — Oscilla Journal</title><rect x="10" y="88" width="710" height="26" fill="transparent"/><text x="216" y="105.0" text-anchor="end" class="ink">Adaptive speculation</text><rect x="230" y="94" width="397.3" height="14" rx="3" fill="#ff6a2b"/><text x="635.3" y="105.0" class="ink">2.31×</text></g><g class="bar"><title>Why we publish the results that went the wrong way — Oscilla Journal</title><rect x="10" y="118" width="710" height="26" fill="transparent"/><text x="216" y="135.0" text-anchor="end" class="ink">Adaptive speculation</text><rect x="230" y="124" width="172.0" height="14" rx="3" fill="#0e0b0a"/><text x="410.0" y="135.0" class="ink">1.00×</text></g></svg></div></div></div><figcaption>Both are true. Only the right one tells you when the speed-up appears and when it does not. Same setup as our OS Inference note.</figcaption></figure>
+<h2>How we report</h2>
+<ul>
+<li><strong>One setup at a time.</strong> A result names the model, the device and what it was compared against. A number without those is not a result.</li>
+<li><strong>The method comes with it.</strong> How speed was measured, what was excluded, and what was held constant.</li>
+<li><strong>The misses stay in.</strong> Where something was slower, gave no gain, or lost to another engine, it is in the write-up.</li>
+<li><strong>Status is labeled.</strong> Released, in development, early research or paused. Nothing is presented as available before it is.</li>
+</ul>
+<h2>Why bother</h2>
+<p>Local AI has a lot of numbers in circulation and not much context around them. A speed-up on one prompt, on one chip, with one model, does not say much about the next. A failed benchmark, written up properly, is still useful to the next person trying the same thing.</p>
+<p>It also keeps us honest with ourselves. It is easy to believe a result you only ever see in its best light.</p>
+<p>So if a number is not on the site, it is because we have not checked it well enough to publish yet. When we have, it will come with the method and whatever went the wrong way.</p>
+
+      </div>
+      <footer class="art__f mono"><a href="../../journal/">All entries →</a></footer>
+    </article>
+    <div class="gap" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="dark cta" id="download" data-dark>
+  <div class="frame">
+    <h2 class="rv">Ready to run AI on your own device?</h2>
+    <div class="rv">
+      <p>Free for iPhone and Mac. No subscription, no purchase, no app-imposed rate limits.</p>
+      <div class="ctas">
+        <a class="btn btn--white" href="https://apps.apple.com/us/app/oscilla-local-ai/id6759628356">Download for iPhone</a>
+        <a class="btn btn--ghost" href="https://release.oscilla.ai/macos-latest">Download for Mac</a>
+      </div>
+      <p class="mono" style="font-size:11px;margin-top:16px">iOS 26 or later · macOS 26 or later, Apple silicon</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="dark ftr" data-dark>
+  <div class="frame">
+    <div class="cols">
+      <div class="brand"><img src="../../assets/oscilla-lockup-dark.svg" alt="Oscilla"><p>An independent applied AI lab researching and developing technologies that advance intelligence on personal devices.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="../../research/">Research</a></li><li><a href="../../products/">Products</a></li><li><a href="../../journal/">Journal</a></li><li><a href="../../about/">About the lab</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="../../changelog/">Changelog</a></li><li><a href="https://huggingface.co/Oscilla">Hugging Face</a></li><li><a href="../../download/">Download</a></li><li><a href="mailto:contact@oscilla.ai">Contact</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="https://www.oscilla.ai/privacy-policy">Privacy Policy</a></li><li><a href="https://www.oscilla.ai/terms-of-service">Terms of Service</a></li></ul></div>
+    </div>
+    <div class="word" aria-hidden="true"><span class="word__base">OSCILLA</span><span class="word__lit">OSCILLA</span></div>
+    <div class="legal"><span>© 2026 Oscilla · Washington, DC</span><div><a href="https://x.com/OscillaAI">X</a><a href="https://www.linkedin.com/company/oscilla-ai/">LinkedIn</a><a href="https://huggingface.co/Oscilla">Hugging Face</a></div></div>
+  </div>
+</footer>
+
+<script src="../../site.js?v=16"></script>
+</body>
+</html>
