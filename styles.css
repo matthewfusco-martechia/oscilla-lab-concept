@@ -837,9 +837,9 @@ p{color:var(--soft)}
 
 
 /* feature card: line drawing instead of rings */
-.feature__art{right:22px;top:58px;width:250px;height:auto;border-radius:0;background:none}
+.feature__art{right:20px;top:54px;width:290px;height:auto;border-radius:0;background:none}
 .feature__art::after{display:none}
-.feature__art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 18px rgba(255,106,43,.25))}
-.feature--wide .feature__art{right:70px;top:50%;transform:translateY(-50%);width:440px}
-.feature--wide:hover .feature__art{transform:translateY(-50%) scale(1.03)}
+.feature__art svg{width:100%;height:auto;display:block}
+.feature--wide .feature__art{right:56px;top:50%;transform:translateY(-50%);width:500px}
+.feature--wide:hover .feature__art{transform:translateY(-50%) scale(1.02)}
 @media (max-width:760px){.feature__art{opacity:.35}}
