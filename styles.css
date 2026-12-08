@@ -837,9 +837,16 @@ p{color:var(--soft)}
 
 
 /* feature card: line drawing instead of rings */
-.feature__art{right:20px;top:54px;width:290px;height:auto;border-radius:0;background:none}
+.feature__art{right:28px;top:66px;width:330px;height:auto;border-radius:0;background:none}
 .feature__art::after{display:none}
-.feature__art svg{width:100%;height:auto;display:block}
-.feature--wide .feature__art{right:56px;top:50%;transform:translateY(-50%);width:500px}
-.feature--wide:hover .feature__art{transform:translateY(-50%) scale(1.02)}
-@media (max-width:760px){.feature__art{opacity:.35}}
+.feature__art svg{width:100%;height:auto;display:block;overflow:visible}
+.dec text{font-family:var(--mono);font-size:11.5px}
+.dec text.l{font-size:9.5px;text-transform:uppercase;letter-spacing:.04em;fill:rgba(255,255,255,.4)}
+.dec text.m{font-size:10px}
+.dec .caret{animation:caret 1.1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.feature--wide .feature__art{right:56px;top:50%;transform:translateY(-50%);width:540px}
+.feature--wide:hover .feature__art{transform:translateY(-50%)}
+.feature:hover .feature__art{transform:none}
+@media (max-width:760px){.feature__art{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.dec .caret{animation:none}}
