@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The memory problem: fitting a model into what a phone really has — Oscilla Journal</title>
+<meta name="description" content="On a phone, memory decides which models can run at all. Where it goes, what we are trying, and two early measurements.">
+<!-- seo -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://matthewfusco-martechia.github.io/oscilla-lab-concept/journal-memory-on-a-phone.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oscilla">
+<meta property="og:title" content="The memory problem: fitting a model into what a phone really has — Oscilla Journal">
+<meta property="og:description" content="On a phone, memory decides which models can run at all. Where it goes, what we are trying, and two early measurements.">
+<meta property="og:url" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/journal-memory-on-a-phone.html">
+<meta property="og:image" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oscilla. Pushing the limits of local intelligence, on the devices people already own.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The memory problem: fitting a model into what a phone really has — Oscilla Journal">
+<meta name="twitter:description" content="On a phone, memory decides which models can run at all. Where it goes, what we are trying, and two early measurements.">
+<meta name="twitter:image" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/og.png">
+<!-- /seo -->
+<meta name="theme-color" content="#fafafa">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=39">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" id="hdr">
+  <div class="frame in">
+    <a class="logo" href="index.html" aria-label="Oscilla, home">
+      <img class="on-light" src="assets/oscilla-lockup-light.svg" alt="Oscilla">
+      <img class="on-dark" src="assets/oscilla-lockup-dark.svg" alt="">
+    </a>
+    <nav aria-label="Primary">
+      <a href="research.html">Research</a>
+      <a href="products.html">Products</a>
+      <a href="journal.html">Journal</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn--dark" href="download.html">Download</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section>
+  <div class="frame">
+    <article class="art">
+      <header class="art__h">
+        <a class="art__back mono rv" href="journal.html">← Back to Journal</a>
+        <p class="mono crumbs rv"><a href="journal.html">Journal</a> / Research</p>
+        <h1 class="rv">The memory problem: fitting a model into what a phone really has</h1>
+        <p class="art__dek rv">On a phone, memory decides which models can run at all. Where it goes, what we are trying, and two early measurements.</p>
+        <div class="art__by rv"><img class="pull__face" src="assets/people/matthew-fusco.jpg" alt=""><span class="mono">Matthew Fusco · <time datetime="2026-12-08">8 December 2026</time></span></div>
+      </header>
+      
+      <div class="art__body">
+<p>A cloud server can add memory. A phone cannot. When a model runs on an iPhone, its weights, its working memory and its context all share the same fixed space with everything else the device is doing. That is why, on a phone, memory decides which models can run at all, before speed even comes into it.</p>
+<h2>Where the memory goes</h2>
+<ul>
+<li><strong>Weights.</strong> The model itself. We use existing MLX 4-bit weights. We have not published a quantization format of our own.</li>
+<li><strong>The KV cache.</strong> The work the model has already done in a conversation, kept so it does not have to be redone. It grows as the conversation does.</li>
+<li><strong>Context.</strong> How much the model can read at once before the device stops it.</li>
+</ul>
+<h2>What we are trying</h2>
+<p>Two ideas so far. The first is writing the KV cache in place, where it already lives, instead of copying it as the conversation grows. The second is memory-mapping a model’s weights instead of copying them into the app’s memory.</p>
+<h2>Early measurements</h2>
+<p>These are early, one model and one machine each.</p>
+<ul>
+<li><strong>Mac, in-place KV cache:</strong> peak memory fell 32.5% at a 4,096-token context on a Mac mini M4, at a 1.5% cost in speed.</li>
+<li><strong>iPhone, memory-mapped weights:</strong> mapping a 4B model’s weights adds about 18 to 20 MB to the app’s footprint, against about 2,178 MB when they are copied.</li>
+</ul>
+<p>Neither is a general result yet. They tell us which direction is worth more work.</p>
+<h2>Why this matters for the apps</h2>
+<p>Every megabyte the model does not need is room for a larger model, a longer conversation, or simply an app that does not get closed by the system. This work is closely tied to OS Inference, and when it holds up, it goes into the apps.</p>
+
+      </div>
+      <footer class="art__f mono"><a href="journal.html">All entries →</a></footer>
+    </article>
+    <div class="gap" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="dark cta" id="download" data-dark>
+  <div class="frame">
+    <h2 class="rv">Ready to run AI on your own device?</h2>
+    <div class="rv">
+      <p>Free for iPhone and Mac. No subscription, no purchase, no app-imposed rate limits.</p>
+      <div class="ctas">
+        <a class="btn btn--white" href="https://apps.apple.com/us/app/oscilla-local-ai/id6759628356">Download for iPhone</a>
+        <a class="btn btn--ghost" href="https://release.oscilla.ai/macos-latest">Download for Mac</a>
+      </div>
+      <p class="mono" style="font-size:11px;margin-top:16px">iOS 26 or later · macOS 26 or later, Apple silicon</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="dark ftr" data-dark>
+  <div class="frame">
+    <div class="cols">
+      <div class="brand"><img src="assets/oscilla-lockup-dark.svg" alt="Oscilla"><p>An independent applied AI lab researching and developing technologies that advance intelligence on personal devices.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="research.html">Research</a></li><li><a href="products.html">Products</a></li><li><a href="journal.html">Journal</a></li><li><a href="about.html">About the lab</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="changelog.html">Changelog</a></li><li><a href="https://huggingface.co/Oscilla">Hugging Face</a></li><li><a href="download.html">Download</a></li><li><a href="mailto:contact@oscilla.ai">Contact</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="https://www.oscilla.ai/privacy-policy">Privacy Policy</a></li><li><a href="https://www.oscilla.ai/terms-of-service">Terms of Service</a></li></ul></div>
+    </div>
+    <div class="word" aria-hidden="true"><span class="word__base">OSCILLA</span><span class="word__lit">OSCILLA</span></div>
+    <div class="legal"><span>© 2026 Oscilla · Washington, DC</span><div><a href="https://x.com/OscillaAI">X</a><a href="https://www.linkedin.com/company/oscilla-ai/">LinkedIn</a><a href="https://huggingface.co/Oscilla">Hugging Face</a></div></div>
+  </div>
+</footer>
+
+<script src="site.js?v=16"></script>
+</body>
+</html>

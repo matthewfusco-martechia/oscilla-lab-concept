@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Building our own inference engine, and what we have measured so far — Oscilla Journal</title>
+<meta name="description" content="Why we are writing an engine for Apple silicon, what is inside it, and early results on one model and one Mac, including where it is slower.">
+<!-- seo -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://matthewfusco-martechia.github.io/oscilla-lab-concept/journal-building-os-inference.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oscilla">
+<meta property="og:title" content="Building our own inference engine, and what we have measured so far — Oscilla Journal">
+<meta property="og:description" content="Why we are writing an engine for Apple silicon, what is inside it, and early results on one model and one Mac, including where it is slower.">
+<meta property="og:url" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/journal-building-os-inference.html">
+<meta property="og:image" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oscilla. Pushing the limits of local intelligence, on the devices people already own.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Building our own inference engine, and what we have measured so far — Oscilla Journal">
+<meta name="twitter:description" content="Why we are writing an engine for Apple silicon, what is inside it, and early results on one model and one Mac, including where it is slower.">
+<meta name="twitter:image" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/og.png">
+<!-- /seo -->
+<meta name="theme-color" content="#fafafa">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=39">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" id="hdr">
+  <div class="frame in">
+    <a class="logo" href="index.html" aria-label="Oscilla, home">
+      <img class="on-light" src="assets/oscilla-lockup-light.svg" alt="Oscilla">
+      <img class="on-dark" src="assets/oscilla-lockup-dark.svg" alt="">
+    </a>
+    <nav aria-label="Primary">
+      <a href="research.html">Research</a>
+      <a href="products.html">Products</a>
+      <a href="journal.html">Journal</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn--dark" href="download.html">Download</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section>
+  <div class="frame">
+    <article class="art">
+      <header class="art__h">
+        <a class="art__back mono rv" href="journal.html">← Back to Journal</a>
+        <p class="mono crumbs rv"><a href="journal.html">Journal</a> / Research</p>
+        <h1 class="rv">Building our own inference engine, and what we have measured so far</h1>
+        <p class="art__dek rv">Why we are writing an engine for Apple silicon, what is inside it, and early results on one model and one Mac, including where it is slower.</p>
+        <div class="art__by rv"><img class="pull__face" src="assets/people/matthew-fusco.jpg" alt=""><span class="mono">Matthew Fusco · <time datetime="2026-12-08">8 December 2026</time></span></div>
+      </header>
+      
+      <div class="art__body">
+<p>An inference engine is the layer that actually runs a model on the chip. Oscilla’s apps use MLX, Apple’s general-purpose framework, and it works well. But a general-purpose framework has to serve many kinds of model and workload. An engine built only for running language models on an iPhone or a Mac can make narrower choices. Our bet is that narrower can be faster.</p>
+<p>That engine is OS Inference. It is in development: research builds on Mac and iPhone, inside a benchmark harness. It is not released and not in the apps.</p>
+<h2>What is inside it today</h2>
+<ul>
+<li><strong>Its own decode loop.</strong> Written in Swift with Metal compute kernels. It runs generation itself instead of through MLX’s graph. MLX still handles prompt processing.</li>
+<li><strong>Same output as MLX.</strong> It loads MLX-format weights and is tested to produce output identical to stock MLX Swift.</li>
+<li><strong>Speculative decoding.</strong> Guessing several tokens ahead and checking them in one pass, while reproducing normal greedy decoding token for token.</li>
+<li><strong>A zero-copy KV cache.</strong> Keeping work the model has already done without copying it.</li>
+</ul>
+<p>A runtime and a Swift SDK are planned. Neither is available.</p>
+<h2>What we measured</h2>
+<p>One small model, Qwen3-0.6B at 4-bit, on a Mac mini M4, against stock MLX Swift. Speed is generated tokens divided by decode time, excluding prompt processing, with runs interleaved with stock MLX Swift in the same session. Output was identical to stock in every case.</p>
+<div class="tbl"><table><thead><tr><th>Workload</th><th>Mode</th><th>Speed vs. stock</th></tr></thead><tbody>
+<tr><td>512-token synthetic prompt</td><td>Plain decode</td><td>0.97×</td></tr>
+<tr><td>512-token synthetic prompt</td><td>Speculation, width 8</td><td>2.25×</td></tr>
+<tr><td>512-token synthetic prompt</td><td>Adaptive speculation</td><td>2.31×</td></tr>
+<tr><td>Hardest chat prompt</td><td>Adaptive speculation</td><td>1.00×</td></tr>
+</tbody></table></div>
+<h2>How to read it</h2>
+<p>Without speculation, our engine is slightly slower than stock MLX Swift on this Mac, by 3 to 4 percent. The gain comes from speculation, and speculation only helps when the text repeats earlier content, as code and structured text do. On ordinary chat it gave nothing.</p>
+<h2>What this does not show</h2>
+<ul>
+<li>It is not the fastest. On a code prompt, llama.cpp’s speculation was faster than ours.</li>
+<li>Only one model family, Qwen3, runs on the native path. Larger sizes are still being validated.</li>
+<li>It runs on an iPhone, but we have no validated iPhone speed result to publish yet.</li>
+<li>We have not measured battery, heat or long-running generation.</li>
+</ul>
+<p>So this is not a claim that OS Inference is faster than other engines. It is where the work stands. We will publish further results as we validate them, the same way: with the method and the misses.</p>
+
+      </div>
+      <footer class="art__f mono"><a href="journal.html">All entries →</a></footer>
+    </article>
+    <div class="gap" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="dark cta" id="download" data-dark>
+  <div class="frame">
+    <h2 class="rv">Ready to run AI on your own device?</h2>
+    <div class="rv">
+      <p>Free for iPhone and Mac. No subscription, no purchase, no app-imposed rate limits.</p>
+      <div class="ctas">
+        <a class="btn btn--white" href="https://apps.apple.com/us/app/oscilla-local-ai/id6759628356">Download for iPhone</a>
+        <a class="btn btn--ghost" href="https://release.oscilla.ai/macos-latest">Download for Mac</a>
+      </div>
+      <p class="mono" style="font-size:11px;margin-top:16px">iOS 26 or later · macOS 26 or later, Apple silicon</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="dark ftr" data-dark>
+  <div class="frame">
+    <div class="cols">
+      <div class="brand"><img src="assets/oscilla-lockup-dark.svg" alt="Oscilla"><p>An independent applied AI lab researching and developing technologies that advance intelligence on personal devices.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="research.html">Research</a></li><li><a href="products.html">Products</a></li><li><a href="journal.html">Journal</a></li><li><a href="about.html">About the lab</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="changelog.html">Changelog</a></li><li><a href="https://huggingface.co/Oscilla">Hugging Face</a></li><li><a href="download.html">Download</a></li><li><a href="mailto:contact@oscilla.ai">Contact</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="https://www.oscilla.ai/privacy-policy">Privacy Policy</a></li><li><a href="https://www.oscilla.ai/terms-of-service">Terms of Service</a></li></ul></div>
+    </div>
+    <div class="word" aria-hidden="true"><span class="word__base">OSCILLA</span><span class="word__lit">OSCILLA</span></div>
+    <div class="legal"><span>© 2026 Oscilla · Washington, DC</span><div><a href="https://x.com/OscillaAI">X</a><a href="https://www.linkedin.com/company/oscilla-ai/">LinkedIn</a><a href="https://huggingface.co/Oscilla">Hugging Face</a></div></div>
+  </div>
+</footer>
+
+<script src="site.js?v=16"></script>
+</body>
+</html>
