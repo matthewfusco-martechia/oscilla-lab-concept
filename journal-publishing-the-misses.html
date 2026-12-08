@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=39">
+<link rel="stylesheet" href="styles.css?v=42">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
     <article class="art">
       <header class="art__h">
         <a class="art__back mono rv" href="journal.html">← Back to Journal</a>
-        <p class="mono crumbs rv"><a href="journal.html">Journal</a> / Essay</p>
+        <p class="mono crumbs rv"><a href="journal.html">Journal</a> / Perspective</p>
         <h1 class="rv">Why we publish the results that went the wrong way</h1>
         <p class="art__dek rv">How the lab reports its work: one setup at a time, with the method, and with the misses left in.</p>
         <div class="art__by rv"><img class="pull__face" src="assets/people/matthew-fusco.jpg" alt=""><span class="mono">Matthew Fusco · <time datetime="2026-12-08">8 December 2026</time></span></div>
@@ -67,6 +67,7 @@
       <div class="art__body">
 <p>The first table we published shows our engine running slower than the thing it is meant to improve on. That was on purpose.</p>
 <p>Without speculation, OS Inference is 3 to 4 percent slower than stock MLX Swift on a Mac mini M4. With speculation it is 2.31× faster on a repetitive synthetic prompt, and no faster at all on ordinary chat. If we had published only the 2.31×, it would have been true and misleading at the same time.</p>
+<figure class="jf"><div class="jf__h"><span>The same experiment, two ways</span><span>Measured</span></div><div class="jf__b"><div class="jsplit"><div class="jsplit__one"><span>What a headline would say</span><b>2.31×</b><em>faster</em></div><div class="jsplit__all"><span>What we measured</span><svg viewBox="0 0 720 180" role="img" aria-label="Decode speed relative to stock MLX Swift"><line x1="230.0" x2="230.0" y1="20" y2="152" stroke="rgba(14,11,10,.12)" /><text x="230.0" y="170" text-anchor="middle">0×</text><line x1="316.0" x2="316.0" y1="20" y2="152" stroke="rgba(14,11,10,.12)" /><text x="316.0" y="170" text-anchor="middle">0.5×</text><line x1="402.0" x2="402.0" y1="20" y2="152" stroke="rgba(14,11,10,.12)" /><text x="402.0" y="170" text-anchor="middle">1×</text><line x1="488.0" x2="488.0" y1="20" y2="152" stroke="rgba(14,11,10,.12)" /><text x="488.0" y="170" text-anchor="middle">1.5×</text><line x1="574.0" x2="574.0" y1="20" y2="152" stroke="rgba(14,11,10,.12)" /><text x="574.0" y="170" text-anchor="middle">2×</text><line x1="660.0" x2="660.0" y1="20" y2="152" stroke="rgba(14,11,10,.12)" /><text x="660.0" y="170" text-anchor="middle">2.5×</text><line x1="402.0" x2="402.0" y1="12" y2="152" stroke="#0e0b0a" stroke-dasharray="3 3"/><text x="408.0" y="20" class="ink">Stock MLX Swift = 1.00×</text><g class="bar"><title>Why we publish the results that went the wrong way — Oscilla Journal</title><rect x="10" y="28" width="710" height="26" fill="transparent"/><text x="216" y="45.0" text-anchor="end" class="ink">Plain decode</text><rect x="230" y="34" width="166.8" height="14" rx="3" fill="#0e0b0a"/><text x="404.8" y="45.0" class="ink">0.97×</text></g><g class="bar"><title>Why we publish the results that went the wrong way — Oscilla Journal</title><rect x="10" y="58" width="710" height="26" fill="transparent"/><text x="216" y="75.0" text-anchor="end" class="ink">Speculation, width 8</text><rect x="230" y="64" width="387.0" height="14" rx="3" fill="#0e0b0a"/><text x="625.0" y="75.0" class="ink">2.25×</text></g><g class="bar"><title>Why we publish the results that went the wrong way — Oscilla Journal</title><rect x="10" y="88" width="710" height="26" fill="transparent"/><text x="216" y="105.0" text-anchor="end" class="ink">Adaptive speculation</text><rect x="230" y="94" width="397.3" height="14" rx="3" fill="#ff6a2b"/><text x="635.3" y="105.0" class="ink">2.31×</text></g><g class="bar"><title>Why we publish the results that went the wrong way — Oscilla Journal</title><rect x="10" y="118" width="710" height="26" fill="transparent"/><text x="216" y="135.0" text-anchor="end" class="ink">Adaptive speculation</text><rect x="230" y="124" width="172.0" height="14" rx="3" fill="#0e0b0a"/><text x="410.0" y="135.0" class="ink">1.00×</text></g></svg></div></div></div><figcaption>Both are true. Only the right one tells you when the speed-up appears and when it does not. Same setup as our OS Inference note.</figcaption></figure>
 <h2>How we report</h2>
 <ul>
 <li><strong>One setup at a time.</strong> A result names the model, the device and what it was compared against. A number without those is not a result.</li>

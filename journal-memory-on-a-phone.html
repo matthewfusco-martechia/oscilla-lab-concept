@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=39">
+<link rel="stylesheet" href="styles.css?v=42">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -66,6 +66,7 @@
       
       <div class="art__body">
 <p>A cloud server can add memory. A phone cannot. When a model runs on an iPhone, its weights, its working memory and its context all share the same fixed space with everything else the device is doing. That is why, on a phone, memory decides which models can run at all, before speed even comes into it.</p>
+<figure class="jf"><div class="jf__h"><span>Fig. 1 · One block of memory, shared</span><span>Illustration</span></div><div class="jf__b"><svg viewBox="0 0 720 150" role="img" aria-label="Everything shares one fixed block of memory"><text x="0" y="14">One fixed block of device memory. A phone cannot add more.</text><rect x="1" y="28" width="243" height="58" rx="5" fill="#f3f3f2" stroke="rgba(14,11,10,.12)"/><text x="12" y="62" class="ink">Rest of the system and other apps</text><rect x="246" y="28" width="272" height="58" rx="5" fill="#0e0b0a" stroke="rgba(14,11,10,.12)"/><text x="257" y="62" class="inv">Model weights</text><rect x="519" y="28" width="113" height="58" rx="5" fill="#ff6a2b" stroke="rgba(14,11,10,.12)"/><text x="530" y="62" class="inv">KV</text><rect x="635" y="28" width="84" height="58" rx="5" fill="#fff" stroke="rgba(14,11,10,.12)"/><text x="646" y="62" class="ink">Context</text><line x1="719" y1="20" x2="719" y2="96" stroke="#0e0b0a" stroke-width="2"/><text x="714" y="114" text-anchor="end" class="ink">Limit</text><text x="0" y="114">The KV cache and context grow as a conversation gets longer.</text><text x="0" y="136">Proportions are illustrative, not measured.</text></svg></div><figcaption>A sketch of what has to fit, not a measurement of any device.</figcaption></figure>
 <h2>Where the memory goes</h2>
 <ul>
 <li><strong>Weights.</strong> The model itself. We use existing MLX 4-bit weights. We have not published a quantization format of our own.</li>
@@ -80,9 +81,11 @@
 <li><strong>Mac, in-place KV cache:</strong> peak memory fell 32.5% at a 4,096-token context on a Mac mini M4, at a 1.5% cost in speed.</li>
 <li><strong>iPhone, memory-mapped weights:</strong> mapping a 4B model’s weights adds about 18 to 20 MB to the app’s footprint, against about 2,178 MB when they are copied.</li>
 </ul>
+<figure class="jf"><div class="jf__h"><span>Fig. 2 · App footprint of a 4B model’s weights</span><span>Measured, iPhone</span></div><div class="jf__b"><svg viewBox="0 0 720 110" role="img" aria-label="Copied weights about 2,178 MB versus memory-mapped about 18 to 20 MB"><g class="bar"><title>The memory problem: fitting a model into what a phone really has — Oscilla Journal</title><text x="186" y="27" text-anchor="end" class="ink">Copied into memory</text><rect x="200" y="10" width="430.0" height="24" rx="3" fill="#0e0b0a"/><text x="640.0" y="27" class="ink">about 2,178 MB</text></g><g class="bar"><title>The memory problem: fitting a model into what a phone really has — Oscilla Journal</title><text x="186" y="71" text-anchor="end" class="ink">Memory-mapped</text><rect x="200" y="54" width="3.8" height="24" rx="3" fill="#ff6a2b"/><text x="213.8" y="71" class="ink">about 18–20 MB</text></g><text x="200" y="104">Added to the app’s footprint. One model, one device. Early.</text></svg></div><figcaption>Mapping the weights lets the system load them on demand instead of copying them into the app.</figcaption></figure>
+<figure class="jf"><div class="jf__h"><span>Fig. 3 · In-place KV cache, peak memory</span><span>Measured, Mac</span></div><div class="jf__b"><svg viewBox="0 0 720 110" role="img" aria-label="Peak memory falls 32.5 percent with an in-place KV cache"><g class="bar"><title>The memory problem: fitting a model into what a phone really has — Oscilla Journal</title><text x="186" y="27" text-anchor="end" class="ink">Copying cache</text><rect x="200" y="10" width="430.0" height="24" rx="3" fill="#0e0b0a"/><text x="640.0" y="27" class="ink">100 (baseline)</text></g><g class="bar"><title>The memory problem: fitting a model into what a phone really has — Oscilla Journal</title><text x="186" y="71" text-anchor="end" class="ink">In-place cache</text><rect x="200" y="54" width="290.2" height="24" rx="3" fill="#ff6a2b"/><text x="500.2" y="71" class="ink">67.5 · peak memory −32.5%</text></g><text x="200" y="104">Peak memory, indexed to the copying cache = 100. Speed cost: 1.5%.</text></svg></div><figcaption>At a 4,096-token context on a Mac mini M4. Shown as an index because the result was recorded as a percentage.</figcaption></figure>
 <p>Neither is a general result yet. They tell us which direction is worth more work.</p>
 <h2>Why this matters for the apps</h2>
-<p>Every megabyte the model does not need is room for a larger model, a longer conversation, or simply an app that does not get closed by the system. This work is closely tied to OS Inference, and when it holds up, it goes into the apps.</p>
+<p>Every megabyte the model does not need is room for a larger model, a longer conversation, or simply an app that does not get closed by the system. This work is closely tied to OS Inference, and when it holds up, it goes into the apps. More on the <a href="research-memory.html">Memory research page</a>.</p>
 
       </div>
       <footer class="art__f mono"><a href="journal.html">All entries →</a></footer>
