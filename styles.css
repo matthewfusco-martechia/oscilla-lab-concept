@@ -807,7 +807,7 @@ p{color:var(--soft)}
 [data-theme=dark]{
   --bg:#0e0b0a; --paper:#171312; --ink:#f4f2f0; --mute:rgba(244,242,240,.5); --soft:rgba(244,242,240,.68);
   --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.15); --tint:#1a1615;
-  --dark:#050404; --on-ink:#0e0b0a; --hdr:rgba(14,11,10,.82);
+  --on-ink:#0e0b0a; --hdr:rgba(14,11,10,.97);
   color-scheme:dark;
 }
 [data-theme=dark] .hdr .on-light{display:none}
@@ -822,5 +822,12 @@ p{color:var(--soft)}
 .hdr.is-dark .theme{border-color:rgba(255,255,255,.2)}
 .hdr .theme + .btn{margin-left:0}
 .hdr .theme{margin-right:-24px}
-[data-theme=dark] .feature{background:#1d1918;color:#fff;border:1px solid var(--line)}
-[data-theme=dark] .feature .btn{background:#fff;color:#0e0b0a}
+
+/* dark theme: sections that are black in light mode turn white */
+[data-theme=dark] .dark{filter:invert(1) hue-rotate(180deg)}
+[data-theme=dark] .dark img,[data-theme=dark] .dark video,[data-theme=dark] .dark .phone,[data-theme=dark] .dark .shot{filter:invert(1) hue-rotate(180deg)}
+[data-theme=dark] .stack svg{filter:invert(1) hue-rotate(180deg)}
+[data-theme=dark] .hdr.is-dark{background:var(--hdr);color:var(--ink);border-color:var(--line)}
+[data-theme=dark] .hdr.is-dark .frame{border-color:var(--line)}
+[data-theme=dark] .hdr.is-dark .btn--dark{background:var(--ink);color:var(--on-ink)}
+[data-theme=dark] .hdr.is-dark nav a:hover{background:rgba(255,255,255,.08)}
