@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://matthewfusco-martechia.github.io/oscilla-lab-concept/sitemap.xml

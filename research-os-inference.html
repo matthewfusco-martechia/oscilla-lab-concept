@@ -3,133 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- seo -->
+<meta name="color-scheme" content="light">
 <title>OS Inference — Oscilla Research</title>
-<meta name="description" content="The engine is the layer that runs a model on the chip. Ours is in development and not released.">
-<meta name="theme-color" content="#050505">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="description" content="The engine is the layer that runs a model on the chip. Ours exists as research builds, on Mac and iPhone, inside a benchmark harness. It is not released and not in the apps.">
+<!-- seo -->
+<link rel="canonical" href="https://matthewfusco-martechia.github.io/oscilla-lab-concept/research-os-inference.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Oscilla">
 <meta property="og:title" content="OS Inference — Oscilla Research">
-<meta property="og:description" content="The engine is the layer that runs a model on the chip. Ours is in development and not released.">
+<meta property="og:description" content="The engine is the layer that runs a model on the chip. Ours exists as research builds, on Mac and iPhone, inside a benchmark harness. It is not released and not in the apps.">
 <meta property="og:url" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/research-os-inference.html">
 <meta property="og:image" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Oscilla: pushing the limits of local intelligence">
+<meta property="og:image:alt" content="Oscilla. Pushing the limits of local intelligence, on the devices people already own.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@OscillaAI">
 <meta name="twitter:title" content="OS Inference — Oscilla Research">
-<meta name="twitter:description" content="The engine is the layer that runs a model on the chip. Ours is in development and not released.">
+<meta name="twitter:description" content="The engine is the layer that runs a model on the chip. Ours exists as research builds, on Mac and iPhone, inside a benchmark harness. It is not released and not in the apps.">
 <meta name="twitter:image" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/og.png">
 <!-- /seo -->
-<meta name="color-scheme" content="dark">
-<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fafafa">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=11">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="top__in">
-    <a class="top__logo" href="index.html"><img src="assets/oscilla-lockup-dark.svg" alt="Oscilla" width="97" height="19"></a>
-    <nav aria-label="Primary"><a href="research.html" aria-current="page">Research</a><a href="products.html">Products</a><a href="journal.html">Journal</a><a href="about.html">About</a></nav>
-    <a class="btn btn--sm" href="download.html">Download</a>
+
+<header class="hdr" id="hdr">
+  <div class="frame in">
+    <a class="logo" href="index.html" aria-label="Oscilla, home">
+      <img class="on-light" src="assets/oscilla-lockup-light.svg" alt="Oscilla">
+      <img class="on-dark" src="assets/oscilla-lockup-dark.svg" alt="">
+    </a>
+    <nav aria-label="Primary">
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="products.html">Products</a>
+      <a href="journal.html">Journal</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn--dark" href="download.html">Download</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
 
 <main id="main">
-<div class="frame" id="top">
-  <section class="hero hero--page">
-    <p class="mono"><span><a href="index.html">Oscilla</a></span><span><a href="research.html">Research</a></span><span>OS Inference</span></p>
-    <h1>OS Inference. <span class="rest">Our own inference engine for Apple silicon.</span></h1>
-    <p class="mono" style="margin-top:18px"><span class="status status--research">In development</span></p>
-    <p class="lede">The engine is the layer that runs a model on the chip. Ours is in development and not released.</p>
-  </section>
-  <div class="rule"></div>
-  <div class="body">
-    <aside class="index" aria-label="On this page">
-      <div class="index__in">
-        <p class="mono">On this page</p>
-        <a href="#problem"><span>01</span>Problem</a>
-        <a href="#hypothesis"><span>02</span>Hypothesis</a>
-        <a href="#approach"><span>03</span>Approach</a>
-        <a href="#experiments"><span>04</span>Experiments</a>
-        <a href="#limits"><span>05</span>Limitations</a>
-        <a href="#status"><span>06</span>Status</a>
-      </div>
-    </aside>
-    <div class="secs">
+<section>
+  <div class="frame">
+    <div class="head in dochead">
+      <p class="crumbs mono rv"><a href="index.html">Oscilla</a> <i>/</i> <a href="research.html">Research</a> <i>/</i> OS Inference</p>
+      <span class="chip rv"><i></i>In development</span>
+      <h1 class="rv">OS Inference. <span class="m">Our own inference engine for Apple silicon.</span></h1>
+      <p class="lede rv">The engine is the layer that runs a model on the chip. Ours exists as research builds, on Mac and iPhone, inside a benchmark harness. It is not released and not in the apps.</p>
+    </div>
+    <div class="doc">
+      <aside class="doc__nav" aria-label="On this page"><ul><li><a href="#problem"><span>01</span>Problem</a></li><li><a href="#hypothesis"><span>02</span>Hypothesis</a></li><li><a href="#approach"><span>03</span>Approach</a></li><li><a href="#experiments"><span>04</span>Experiments</a></li><li><a href="#limits"><span>05</span>Limitations</a></li><li><a href="#status"><span>06</span>Status</a></li></ul></aside>
+      <div class="doc__body">
+
       <section class="sec" id="problem" aria-labelledby="problem-h">
         <p class="mono sec__no"><b>01</b>Problem</p>
-        <h2 class="two" id="problem-h">The apps run on MLX today. <span class="rest">How much faster and leaner can a model run if the engine is written for these chips alone?</span></h2>
+        <h2 class="two" id="problem-h">The apps run on MLX today. <span class="m">How much faster and leaner can a model run if the engine is written for these chips alone?</span></h2>
         <div class="prose sec__body"><p>MLX is Apple’s general-purpose framework. It has to serve many kinds of model and workload. An engine built only for running language models on an iPhone or a Mac can make narrower choices.</p></div>
       </section>
       <section class="sec" id="hypothesis" aria-labelledby="hypothesis-h">
         <p class="mono sec__no"><b>02</b>Hypothesis</p>
-        <h2 class="two" id="hypothesis-h">Narrower can be faster. <span class="rest">An engine written directly against Metal should produce more tokens per second, in less memory.</span></h2>
+        <h2 class="two" id="hypothesis-h">Narrower can be faster. <span class="m">An engine written directly against Metal should be able to do more with the same chip.</span></h2>
         <div class="note-slot sec__body"><p class="mono">Draft · Hypothesis</p><p>One or two sentences in your own words on what you expect to gain, and why. I have stated it only in general terms.</p></div>
       </section>
       <section class="sec" id="approach" aria-labelledby="approach-h">
         <p class="mono sec__no"><b>03</b>Approach</p>
-        <h2 class="two" id="approach-h">What we are working on inside it.</h2>
+        <h2 class="two" id="approach-h">What is inside it today.</h2>
         <ol class="rows sec__body">
-          <li><span class="n">3.1</span><h3>GPU execution</h3><p>Running the model’s maths on the GPU through Metal compute kernels.</p></li>
-          <li><span class="n">3.2</span><h3>Quantization</h3><p>Compressing weights so a model needs less memory.</p></li>
-          <li><span class="n">3.3</span><h3>KV cache reuse</h3><p>Keeping work the model has already done, so it is not repeated.</p></li>
-          <li><span class="n">3.4</span><h3>A runtime and a Swift SDK</h3><p>Planned, for iPhone, iPad and Mac. Not available.</p></li>
+          <li><span class="n">3.1</span><h3>Its own decode loop</h3><p>Written in Swift with Metal compute kernels. It runs generation itself instead of through MLX’s graph.</p></li>
+          <li><span class="n">3.2</span><h3>Same output as MLX</h3><p>It loads MLX-format weights and is tested to produce output identical to stock MLX Swift. MLX still handles prompt processing.</p></li>
+          <li><span class="n">3.3</span><h3>Speculative decoding</h3><p>Guessing several tokens ahead and checking them in one pass, while reproducing normal greedy decoding token for token.</p></li>
+          <li><span class="n">3.4</span><h3>Zero-copy KV cache</h3><p>Keeping work the model has already done without copying it.</p></li>
+          <li><span class="n">3.5</span><h3>A runtime and a Swift SDK</h3><p>Planned. Not available.</p></li>
         </ol>
       </section>
       <section class="sec" id="experiments" aria-labelledby="experiments-h">
         <p class="mono sec__no"><b>04</b>Experiments</p>
-        <h2 class="two" id="experiments-h">One result so far. <span class="rest">Native Metal decoding against stock MLX, on a Mac.</span></h2>
-        <figure class="fig sec__body bench">
-          <div class="fig__bar mono"><span>Fig. 1 · Draft, pending sign-off</span><span>Tokens per second, higher is better</span></div>
-          <div class="bench__in">
-            <div class="bench__row"><span class="mono">Stock MLX</span><span class="bench__bar" style="--w:82.6%"></span><b>381</b></div>
-            <div class="bench__row bench__row--us"><span class="mono">OS Inference</span><span class="bench__bar" style="--w:100%"></span><b>461</b></div>
-          </div>
-          <figcaption class="fig__cap mono"><span>Qwen3-0.6B · 4-bit · M5 Pro · 512-token prompt</span><span>+21.1% throughput</span></figcaption>
+        <h2 class="two" id="experiments-h">What we have measured. <span class="m">One small model, on one Mac, against stock MLX Swift.</span></h2>
+        <figure class="fig sec__body">
+          <div class="fig__bar mono"><span>Table 1 · Qwen3-0.6B, 4-bit · Mac mini M4</span><span>Speed relative to stock MLX Swift</span></div>
+          <table class="tbl">
+            <thead><tr><th>Workload</th><th>Mode</th><th>Ratio</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td>512-token synthetic prompt</td><td>Plain decode</td><td>0.97×</td><td>Slower than stock</td></tr>
+              <tr class="us"><td>512-token synthetic prompt</td><td>Speculation, width 8</td><td>2.25×</td><td>Faster</td></tr>
+              <tr class="us"><td>512-token synthetic prompt</td><td>Adaptive speculation</td><td>2.31×</td><td>Faster</td></tr>
+              <tr><td>Hardest chat prompt</td><td>Adaptive speculation</td><td>1.00×</td><td>No gain</td></tr>
+            </tbody>
+          </table>
+          <figcaption class="fig__cap mono"><span>Greedy decoding. Output identical to stock in every row.</span><span>Higher is faster</span></figcaption>
         </figure>
-        <div class="note-slot" style="margin-top:24px"><p class="mono">Draft · Not for publication yet</p><p>This is the reported clean Mac run. Before it goes public it needs formal sign-off and a written method: build versions, run count, warm-up, how tokens per second is measured, and the same test on other models and on iPhone.</p></div>
+        <ol class="rows" style="margin-top:28px">
+          <li><span class="n">Method</span><h3>How speed is measured</h3><p>Tokens per second is generated tokens divided by decode time, excluding prompt processing. Runs are interleaved with stock MLX Swift in the same session.</p></li>
+          <li><span class="n">Read</span><h3>Where the gain comes from</h3><p>Speculation helps when the text repeats earlier content, as code and structured text do. On ordinary chat it gives nothing.</p></li>
+        </ol>
+        <div class="note-slot" style="margin-top:24px"><p class="mono">Draft · Sign-off needed</p><p>These rows are the ones the project marks as validated. Before this page is public, confirm the table and add the run count and warm-up for each row.</p></div>
       </section>
       <section class="sec" id="limits" aria-labelledby="limits-h">
         <p class="mono sec__no"><b>05</b>Limitations</p>
-        <h2 class="two" id="limits-h">What this does not show.</h2>
+        <h2 class="two" id="limits-h">What this does not show. <span class="m">Including what went the wrong way.</span></h2>
         <ol class="rows sec__body">
-          <li><span class="n">5.1</span><h3>One model, one machine</h3><p>A single small model on a single Mac at one prompt length.</p></li>
-          <li><span class="n">5.2</span><h3>No iPhone numbers</h3><p>The iPhone is the main target and has not been measured in public.</p></li>
-          <li><span class="n">5.3</span><h3>Not in the apps</h3><p>The apps still run on MLX.</p></li>
+          <li><span class="n">5.1</span><h3>Plain decode is slower</h3><p>Without speculation, our engine is 3 to 4 percent slower than stock MLX Swift on this Mac.</p></li>
+          <li><span class="n">5.2</span><h3>No gain on chat</h3><p>The speed-up depends on repetitive or code-like text.</p></li>
+          <li><span class="n">5.3</span><h3>Not the fastest</h3><p>On a code prompt, llama.cpp’s speculation was faster than ours.</p></li>
+          <li><span class="n">5.4</span><h3>One model family</h3><p>Only Qwen3 runs on the native path. Larger sizes are still being validated.</p></li>
+          <li><span class="n">5.5</span><h3>iPhone is provisional</h3><p>It runs on an iPhone, but we have no validated iPhone speed result to publish yet.</p></li>
+          <li><span class="n">5.6</span><h3>No energy results</h3><p>Battery, heat and long-running generation have not been measured for our engine.</p></li>
         </ol>
       </section>
       <section class="sec" id="status" aria-labelledby="status-h">
         <p class="mono sec__no"><b>06</b>Status</p>
-        <h2 class="two" id="status-h">In development. <span class="rest">No release, no SDK, no date.</span></h2>
-        <div class="prose sec__body"><p>We will publish further results as we measure them, with the method.</p></div>
-        <p class="more"><a class="link" href="research.html#benchmarks">How we report benchmarks</a> &nbsp; <a class="link" href="journal.html">Journal</a></p>
+        <h2 class="two" id="status-h">In development. <span class="m">No release, no SDK, no date.</span></h2>
+        <div class="prose sec__body"><p>Research builds only. We will publish further results as we validate them, with the method and the misses.</p></div>
+        <p class="more"><a class="link" href="research.html">All research</a> &nbsp; <a class="link" href="journal.html">Journal</a></p>
       </section>
-
+      </div>
     </div>
   </div>
-  <div class="rule"></div>
-  <section class="close" id="download" aria-labelledby="download-h">
-    <h2 class="two" id="download-h">Try it yourself. <span class="rest">Free. No subscription, no purchase, no app-imposed rate limits.</span></h2>
-    <div class="hero__actions">
-      <a class="btn" href="https://apps.apple.com/us/app/oscilla-local-ai/id6759628356">Download for iPhone</a>
-      <a class="btn" href="download.html#mac">Download for Mac</a>
+</section>
+<section class="dark cta" id="download" data-dark>
+  <div class="frame">
+    <h2 class="rv">Ready to run AI on your own device?</h2>
+    <div class="rv">
+      <p>Free for iPhone and Mac. No subscription, no purchase, no app-imposed rate limits.</p>
+      <div class="ctas">
+        <a class="btn btn--white" href="https://apps.apple.com/us/app/oscilla-local-ai/id6759628356">Download for iPhone</a>
+        <a class="btn btn--ghost" href="https://release.oscilla.ai/macos-latest">Download for Mac</a>
+      </div>
+      <p class="mono" style="font-size:11px;margin-top:16px">iOS 26 or later · macOS 26 or later, Apple silicon</p>
     </div>
-    <p class="mono" style="margin-top:24px">iOS 26 or later · macOS 26 or later, Apple silicon</p>
-  </section>
-  <div class="rule"></div>
-  <footer class="foot">
-    <p class="mono">© 2026 Oscilla · An independent applied AI lab</p>
-    <nav aria-label="Footer"><a href="download.html">Download</a><a href="changelog.html">Changelog</a><a href="about.html#contact">Contact</a><a href="https://x.com/OscillaAI">X</a><a href="https://www.linkedin.com/company/oscilla-ai/">LinkedIn</a><a href="https://huggingface.co/Oscilla">Hugging Face</a><a href="https://www.oscilla.ai/terms-of-service">Terms</a><a href="https://www.oscilla.ai/privacy-policy">Privacy</a></nav>
-  </footer>
-</div>
+  </div>
+</section>
+
 </main>
-<script src="site.js?v=2"></script>
+
+<footer class="dark ftr" data-dark>
+  <div class="frame">
+    <div class="cols">
+      <div class="brand"><img src="assets/oscilla-lockup-dark.svg" alt="Oscilla"><p>An independent applied AI lab researching and developing technologies that advance intelligence on personal devices.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="research.html">Research</a></li><li><a href="products.html">Products</a></li><li><a href="journal.html">Journal</a></li><li><a href="about.html">About the lab</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="changelog.html">Changelog</a></li><li><a href="https://huggingface.co/Oscilla">Hugging Face</a></li><li><a href="download.html">Download</a></li><li><a href="mailto:contact@oscilla.ai">Contact</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="https://www.oscilla.ai/privacy-policy">Privacy Policy</a></li><li><a href="https://www.oscilla.ai/terms-of-service">Terms of Service</a></li></ul></div>
+    </div>
+    <div class="word" aria-hidden="true"><span class="word__base">OSCILLA</span><span class="word__lit">OSCILLA</span></div>
+    <div class="legal"><span>© 2026 Oscilla · Washington, DC</span><div><a href="https://x.com/OscillaAI">X</a><a href="https://www.linkedin.com/company/oscilla-ai/">LinkedIn</a><a href="https://huggingface.co/Oscilla">Hugging Face</a></div></div>
+  </div>
+</footer>
+
+<script src="site.js?v=13"></script>
 </body>
 </html>

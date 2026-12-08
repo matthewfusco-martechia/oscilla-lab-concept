@@ -3,149 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- seo -->
+<meta name="color-scheme" content="light">
 <title>Research — Oscilla</title>
-<meta name="description" content="Oscilla’s research into making AI faster and leaner on personal devices: OS Inference, OS Draft, memory-efficient inference, hardware-aware execution and OSLO.">
-<meta name="theme-color" content="#050505">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="description" content="Oscilla’s research: OS Inference, OS Draft, memory-efficient inference and OSLO. What we are building for Apple silicon, and what we have measured.">
+<!-- seo -->
+<link rel="canonical" href="https://matthewfusco-martechia.github.io/oscilla-lab-concept/research.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Oscilla">
 <meta property="og:title" content="Research — Oscilla">
-<meta property="og:description" content="Oscilla’s research into making AI faster and leaner on personal devices: OS Inference, OS Draft, memory-efficient inference, hardware-aware execution and OSLO.">
+<meta property="og:description" content="Oscilla’s research: OS Inference, OS Draft, memory-efficient inference and OSLO. What we are building for Apple silicon, and what we have measured.">
 <meta property="og:url" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/research.html">
 <meta property="og:image" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Oscilla: pushing the limits of local intelligence">
+<meta property="og:image:alt" content="Oscilla. Pushing the limits of local intelligence, on the devices people already own.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@OscillaAI">
 <meta name="twitter:title" content="Research — Oscilla">
-<meta name="twitter:description" content="Oscilla’s research into making AI faster and leaner on personal devices: OS Inference, OS Draft, memory-efficient inference, hardware-aware execution and OSLO.">
+<meta name="twitter:description" content="Oscilla’s research: OS Inference, OS Draft, memory-efficient inference and OSLO. What we are building for Apple silicon, and what we have measured.">
 <meta name="twitter:image" content="https://matthewfusco-martechia.github.io/oscilla-lab-concept/assets/og.png">
 <!-- /seo -->
-<meta name="color-scheme" content="dark">
-<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fafafa">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=11">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="top__in">
-    <a class="top__logo" href="index.html"><img src="assets/oscilla-lockup-dark.svg" alt="Oscilla" width="97" height="19"></a>
-    <nav aria-label="Primary"><a href="research.html" aria-current="page">Research</a><a href="products.html">Products</a><a href="journal.html">Journal</a><a href="about.html">About</a></nav>
-    <a class="btn btn--sm" href="download.html">Download</a>
+
+<header class="hdr" id="hdr">
+  <div class="frame in">
+    <a class="logo" href="index.html" aria-label="Oscilla, home">
+      <img class="on-light" src="assets/oscilla-lockup-light.svg" alt="Oscilla">
+      <img class="on-dark" src="assets/oscilla-lockup-dark.svg" alt="">
+    </a>
+    <nav aria-label="Primary">
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="products.html">Products</a>
+      <a href="journal.html">Journal</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn--dark" href="download.html">Download</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
 
 <main id="main">
-<div class="frame" id="top">
-  <section class="hero hero--page">
-    <p class="mono"><span><a href="index.html">Oscilla</a></span><span>Research</span></p>
-    <h1>Making intelligence more efficient. <span class="rest">On the devices people already own.</span></h1>
-    <p class="lede">Five lines of work. One has shipped; four are in progress. We publish what we measure, including what does not work.</p>
-  </section>
-  <div class="rule"></div>
-  <div class="body">
-    <aside class="index" aria-label="On this page">
-      <div class="index__in">
-        <p class="mono">On this page</p>
-        <a href="#initiatives"><span>01</span>Initiatives</a>
-        <a href="#problem"><span>02</span>The problem</a>
-        <a href="#approach"><span>03</span>Approach</a>
-        <a href="#benchmarks"><span>04</span>Benchmarks</a>
-        <a href="#publications"><span>05</span>Publications</a>
-        <a href="#open-models"><span>06</span>Open models</a>
+<section>
+  <div class="frame">
+    <div class="ph">
+      <div>
+        <span class="chip rv"><i></i>Research</span>
+        <h1 class="rv">Making intelligence more efficient. <span class="m">From the model down to the chip.</span></h1>
+        <p class="ph__lede rv">We study what holds a model back on a phone or a laptop, build our own technology against those limits, and say plainly what worked and what did not.</p>
       </div>
-    </aside>
-    <div class="secs">
-      <section class="sec" id="initiatives" aria-labelledby="initiatives-h">
-        <p class="mono sec__no"><b>01</b>Initiatives</p>
-        <h2 class="two" id="initiatives-h">What we are working on. <span class="rest">Each has its own page: the problem, the approach, and where it stands.</span></h2>
-        <div class="rows journal init sec__body">
-          <a href="research-os-inference.html"><span class="n">01</span><span class="n"><span class="status status--research">In development</span></span><h3>OS Inference<small>High-performance native inference for Apple silicon.</small></h3><span class="go">Open</span></a>
-          <a href="research-os-draft.html"><span class="n">02</span><span class="n"><span class="status status--research">Active research</span></span><h3>OS Draft<small>Universal, memory-efficient speculative drafting.</small></h3><span class="go">Open</span></a>
-          <a href="research-memory.html"><span class="n">03</span><span class="n"><span class="status status--research">Active research</span></span><h3>Memory-efficient inference<small>Running capable models inside the memory a device really has.</small></h3><span class="go">Open</span></a>
-          <a href="research-hardware.html"><span class="n">04</span><span class="n"><span class="status status--planned">Experimental</span></span><h3>Hardware-aware execution<small>Using the GPU and the Neural Engine for the work each does best.</small></h3><span class="go">Open</span></a>
-          <a href="research-oslo.html"><span class="n">05</span><span class="n"><span class="status">Previous work</span></span><h3>OSLO<small>Our first model, a small one built for the iPhone.</small></h3><span class="go">Open</span></a>
-        </div>
-      </section>
-      <section class="sec" id="problem" aria-labelledby="problem-h">
-        <p class="mono sec__no"><b>02</b>The problem</p>
-        <h2 class="two" id="problem-h">A device is not a small data center. <span class="rest">Things the cloud treats as tuning become the design.</span></h2>
-        <ol class="rows sec__body">
-          <li><span class="n">1.1</span><h3>Memory</h3><p>The whole model has to fit beside everything else the device is doing.</p></li>
-          <li><span class="n">1.2</span><h3>Speed</h3><p>A reply has to arrive fast enough to feel like a conversation.</p></li>
-          <li><span class="n">1.3</span><h3>Battery and heat</h3><p>A phone has no fan, and nobody wants an answer that costs them their charge.</p></li>
-          <li><span class="n">1.4</span><h3>Context and quantization</h3><p>How much the model can read at once, and how far its weights can be compressed.</p></li>
-        </ol>
-      </section>
-      <section class="sec" id="approach" aria-labelledby="approach-h">
-        <p class="mono sec__no"><b>03</b>Approach</p>
-        <h2 class="two" id="approach-h">We work on the model, the software and the hardware together. <span class="rest">Parameter count alone does not decide how good on-device AI is.</span></h2>
-        <ol class="rows sec__body">
-          <li><span class="n">2.1</span><h3>The goal</h3><p>Not the largest cloud models at a fraction of their size. We want to know what makes a model useful when privacy, efficiency, responsiveness and accessibility are requirements.</p></li>
-          <li><span class="n">2.2</span><h3>The loop</h3><p>What we change in the model informs the apps. What we see in the apps guides the next change to the model.</p></li>
-          <li><span class="n">2.3</span><h3>The system around the model</h3><p>A small model does more with memory, your files, voice and personal context around it. That is why the apps are part of the research.</p></li>
-        </ol>
-      </section>
-      <section class="sec" id="benchmarks" aria-labelledby="benchmarks-h">
-        <p class="mono sec__no"><b>04</b>Benchmarks</p>
-        <h2 class="two" id="benchmarks-h">Our own numbers, with the method beside them. <span class="rest">We report what we measured, on what, and where it stops.</span></h2>
-        <figure class="fig sec__body bench">
-          <div class="fig__bar mono"><span>Fig. 1 · Draft, pending sign-off</span><span>Tokens per second, higher is better</span></div>
-          <div class="bench__in">
-            <div class="bench__row"><span class="mono">Stock MLX</span><span class="bench__bar" style="--w:82.6%"></span><b>381</b></div>
-            <div class="bench__row bench__row--us"><span class="mono">OS Inference</span><span class="bench__bar" style="--w:100%"></span><b>461</b></div>
-          </div>
-          <figcaption class="fig__cap mono"><span>Qwen3-0.6B · 4-bit · M5 Pro · 512-token prompt</span><span>+21.1% throughput</span></figcaption>
-        </figure>
-        <div class="note-slot" style="margin-top:24px"><p class="mono">Draft · Not for publication yet</p><p>This is the reported clean Mac run. Before it goes public it needs formal sign-off and a written method: build versions, run count, warm-up, how tokens per second is measured, and the same test on other models and on iPhone.</p></div>
-        <ol class="rows sec__body">
-          <li><span class="n">4.1</span><h3>What we will claim</h3><p>A result on a named model, device and prompt, with the method written down.</p></li>
-          <li><span class="n">4.2</span><h3>What we will not claim</h3><p>That OS Inference is the fastest engine. One result on one machine does not show that.</p></li>
-          <li><span class="n">4.3</span><h3>Negative results</h3><p>Experiments that fail get written up too.</p></li>
-        </ol>
-      </section>
-      <section class="sec" id="publications" aria-labelledby="publications-h">
-        <p class="mono sec__no"><b>05</b>Publications</p>
-        <h2 class="two" id="publications-h">What we have published. <span class="rest">Newest first.</span></h2>
-        <div class="rows journal sec__body">
-          <a href="https://matthewfusco.dev/writing/oscilla-is-becoming-an-applied-ai-lab/"><span class="n">4 Dec 2026</span><span class="n">Lab note</span><h3>Oscilla is becoming an applied AI lab</h3><span class="go">Read</span></a>
-          <a href="https://www.oscilla.ai/blog/inside-lfm3-liquid-ai-oscilla"><span class="n">30 Oct 2026</span><span class="n">Model release</span><h3>Inside LFM3: Liquid AI’s latest models come to Oscilla</h3><span class="go">Read</span></a>
-          <a href="https://www.oscilla.ai/blog/introducing-oslo-1.5b-our-first-model-built-for-local-ai"><span class="n">9 Oct 2026</span><span class="n">Research</span><h3>Introducing OSLO 1.5B, our first model built for local AI</h3><span class="go">Read</span></a>
-          <a href="https://www.oscilla.ai/blog/why-open-models-matter-for-the-future-of-ai"><span class="n">9 Oct 2026</span><span class="n">Essay</span><h3>Why open models matter for the future of AI</h3><span class="go">Read</span></a>
-        </div>
-        <p class="more"><a class="link" href="journal.html">Everything in the Journal</a></p>
-      </section>
-      <section class="sec" id="open-models" aria-labelledby="open-models-h">
-        <p class="mono sec__no"><b>06</b>Open models</p>
-        <h2 class="two" id="open-models-h">Our work sits on open models. <span class="rest">65 in the apps, across 15 families. Most were trained by other labs.</span></h2>
-        <div class="prose sec__body"><p>Open models let AI exist beyond one company’s servers. You can download one, keep it, and run it on hardware you control.</p><p>We prepare on-device builds of other labs’ open models and publish them on Hugging Face. Credit for each model stays with the lab that trained it.</p></div>
-        <p class="more"><a class="link" href="https://www.oscilla.ai/blog/why-open-models-matter-for-the-future-of-ai">Why open models matter</a> &nbsp; <a class="link" href="https://huggingface.co/Oscilla">Our builds on Hugging Face</a></p>
-      </section>
-
+      <dl class="ph__meta rv"><div><dt>Areas</dt><dd>4</dd></div><div><dt>Hardware</dt><dd>Apple silicon</dd></div><div><dt>Engine status</dt><dd>Research builds</dd></div><div><dt>Released</dt><dd>Nothing yet</dd></div></dl>
     </div>
   </div>
-  <div class="rule"></div>
-  <section class="close" id="download" aria-labelledby="download-h">
-    <h2 class="two" id="download-h">Try it yourself. <span class="rest">Free. No subscription, no purchase, no app-imposed rate limits.</span></h2>
-    <div class="hero__actions">
-      <a class="btn" href="https://apps.apple.com/us/app/oscilla-local-ai/id6759628356">Download for iPhone</a>
-      <a class="btn" href="download.html#mac">Download for Mac</a>
+</section>
+<section>
+  <div class="frame">
+    <div class="sub in"><span class="mono">Index</span><span class="mono">4 areas</span></div>
+    <div class="ldg">
+      <a class="rv" href="research-os-inference.html"><span class="mono">01</span><h3>OS Inference</h3><p>Our own inference engine for Apple silicon, written in Swift with its own Metal compute kernels.</p><span class="pill pill--ember">In development</span><span class="go">→</span></a>
+      <a class="rv" href="research-os-draft.html"><span class="mono">02</span><h3>OS Draft</h3><p>A small drafter model that guesses ahead so the main model can check several tokens in one pass.</p><span class="pill pill--dash">Early research</span><span class="go">→</span></a>
+      <a class="rv" href="research-memory.html"><span class="mono">03</span><h3>Memory-efficient inference</h3><p>KV cache reuse, in-place caching and how much context a real device can hold.</p><span class="pill pill--ember">Active research</span><span class="go">→</span></a>
+      <a class="rv" href="research-oslo.html"><span class="mono">04</span><h3>OSLO</h3><p>Our first model, a small one built for the iPhone. Released with version 2 of the apps.</p><span class="pill">Previous work</span><span class="go">→</span></a>
     </div>
-    <p class="mono" style="margin-top:24px">iOS 26 or later · macOS 26 or later, Apple silicon</p>
-  </section>
-  <div class="rule"></div>
-  <footer class="foot">
-    <p class="mono">© 2026 Oscilla · An independent applied AI lab</p>
-    <nav aria-label="Footer"><a href="download.html">Download</a><a href="changelog.html">Changelog</a><a href="about.html#contact">Contact</a><a href="https://x.com/OscillaAI">X</a><a href="https://www.linkedin.com/company/oscilla-ai/">LinkedIn</a><a href="https://huggingface.co/Oscilla">Hugging Face</a><a href="https://www.oscilla.ai/terms-of-service">Terms</a><a href="https://www.oscilla.ai/privacy-policy">Privacy</a></nav>
-  </footer>
-</div>
+  </div>
+</section>
+<section class="dark" data-dark>
+  <div class="frame">
+    <div class="head in">
+      <span class="chip rv"><i></i>What we have measured</span>
+      <h2 class="rv">One small model, on one Mac. <span class="m">Including the result that went the wrong way.</span></h2>
+    </div>
+    <div class="big3">
+      <div class="rv"><span class="mono">Plain decode</span><b>0.97×</b><p>Without speculation, our engine is slightly slower than stock MLX Swift.</p></div>
+      <div class="rv"><span class="mono">Adaptive speculation</span><b class="hot">2.31×</b><p>On a repetitive 512-token synthetic prompt, where guessing ahead pays off.</p></div>
+      <div class="rv"><span class="mono">Hardest chat prompt</span><b>1.00×</b><p>On ordinary chat, speculation gives no gain.</p></div>
+    </div>
+    <div class="big3__cap in"><span class="mono">Qwen3-0.6B, 4-bit · Mac mini M4 · Speed relative to stock MLX Swift · Output identical in every case</span><a class="link" href="research-os-inference.html#experiments">Method and full table →</a></div>
+  </div>
+</section>
+<section>
+  <div class="frame">
+    <div class="head in">
+      <span class="chip rv"><i></i>How we work</span>
+      <h2 class="rv">Three rules for every result. <span class="m">They are why the numbers above look the way they do.</span></h2>
+    </div>
+    <div class="qs qs--3" style="margin-bottom:0;border-bottom:0">
+      <div class="rv"><span class="mono">01</span><h3>Same output first</h3><p>Our engine is tested to produce output identical to stock MLX Swift before any speed is compared.</p></div>
+      <div class="rv"><span class="mono">02</span><h3>Named device, model and workload</h3><p>Every figure says what it was measured on. Runs are interleaved with the baseline in the same session.</p></div>
+      <div class="rv"><span class="mono">03</span><h3>Publish the misses</h3><p>Where we are slower, or where a technique gives nothing, that goes on the page too.</p></div>
+    </div>
+    <div class="split split--light">
+      <div class="txt">
+        <div>
+          <span class="chip"><i></i>Developers</span>
+          <h2 style="margin-top:20px">Developer access to our engine, <span class="m">being explored</span></h2>
+          <p>A runtime and a Swift SDK for OS Inference are planned. Neither is available, and there is no date. If you would build on it, tell us.</p>
+        </div>
+        <div>
+          <span class="mono" style="color:var(--mute);font-size:11px;display:block;margin-bottom:10px">Get in touch</span>
+          <div class="copy"><span>contact@oscilla.ai</span><button type="button" data-copy="contact@oscilla.ai">Copy</button></div>
+        </div>
+      </div>
+      <div class="orb">
+        <div class="term">
+          <div class="bar3"><i></i><i></i><i></i></div>
+          <div class="row"><span>Apps for iPhone and Mac</span><span class="pill">Released</span></div>
+          <div class="row"><span>OSLO 1.5B</span><span class="pill">Released</span></div>
+          <div class="row"><span>OS Inference engine</span><span class="pill pill--ember">In development</span></div>
+          <div class="row"><span>Runtime and Swift SDK</span><span class="pill pill--dash">Planned</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="dark cta" id="download" data-dark>
+  <div class="frame">
+    <h2 class="rv">Ready to run AI on your own device?</h2>
+    <div class="rv">
+      <p>Free for iPhone and Mac. No subscription, no purchase, no app-imposed rate limits.</p>
+      <div class="ctas">
+        <a class="btn btn--white" href="https://apps.apple.com/us/app/oscilla-local-ai/id6759628356">Download for iPhone</a>
+        <a class="btn btn--ghost" href="https://release.oscilla.ai/macos-latest">Download for Mac</a>
+      </div>
+      <p class="mono" style="font-size:11px;margin-top:16px">iOS 26 or later · macOS 26 or later, Apple silicon</p>
+    </div>
+  </div>
+</section>
 </main>
-<script src="site.js?v=2"></script>
+
+<footer class="dark ftr" data-dark>
+  <div class="frame">
+    <div class="cols">
+      <div class="brand"><img src="assets/oscilla-lockup-dark.svg" alt="Oscilla"><p>An independent applied AI lab researching and developing technologies that advance intelligence on personal devices.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="research.html">Research</a></li><li><a href="products.html">Products</a></li><li><a href="journal.html">Journal</a></li><li><a href="about.html">About the lab</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="changelog.html">Changelog</a></li><li><a href="https://huggingface.co/Oscilla">Hugging Face</a></li><li><a href="download.html">Download</a></li><li><a href="mailto:contact@oscilla.ai">Contact</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="https://www.oscilla.ai/privacy-policy">Privacy Policy</a></li><li><a href="https://www.oscilla.ai/terms-of-service">Terms of Service</a></li></ul></div>
+    </div>
+    <div class="word" aria-hidden="true"><span class="word__base">OSCILLA</span><span class="word__lit">OSCILLA</span></div>
+    <div class="legal"><span>© 2026 Oscilla · Washington, DC</span><div><a href="https://x.com/OscillaAI">X</a><a href="https://www.linkedin.com/company/oscilla-ai/">LinkedIn</a><a href="https://huggingface.co/Oscilla">Hugging Face</a></div></div>
+  </div>
+</footer>
+
+<script src="site.js?v=14"></script>
 </body>
 </html>
