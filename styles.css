@@ -414,7 +414,7 @@ p{color:var(--soft)}
 .more{padding-top:0;padding-bottom:56px;margin-top:-24px}
 .more .link{color:#fff}
 .head h1{max-width:760px}
-.loop--hero{border-bottom:0}
+.loop--hero{border-bottom:1px solid var(--line)}
 .ticks--3{grid-template-columns:repeat(3,1fr)}
 @media (max-width:1000px){.ticks--3{grid-template-columns:repeat(3,auto)}}
 
