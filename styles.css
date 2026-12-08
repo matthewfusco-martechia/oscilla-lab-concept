@@ -834,3 +834,9 @@ p{color:var(--soft)}
 @media (max-width:760px){.jboard{grid-template-columns:1fr 1fr}.jboard>div:nth-child(3){border-left:0}.jboard>div:nth-child(n+3){border-top:1px solid var(--line)}.jsplit{grid-template-columns:1fr}}
 .jboard__top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .jboard__top .pill{font-size:9.5px;white-space:nowrap}
+
+/* feature card: line drawing instead of rings */
+.feature__art{right:-70px;top:-40px;width:300px;opacity:.9;height:auto;border-radius:0;background:none}
+.feature__art::after{display:none}
+.feature__art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 22px rgba(255,106,43,.22))}
+.feature--wide .feature__art{right:70px;top:-60px;width:420px}
