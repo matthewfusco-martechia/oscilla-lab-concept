@@ -850,3 +850,14 @@ p{color:var(--soft)}
 .feature:hover .feature__art{transform:none}
 .feature--wide .feature__art,.feature--wide:hover .feature__art{transform:translateY(-50%)}
 .feature__art{pointer-events:none}
+/* legal pages */
+.lg .art__h{padding-bottom:32px}
+.lg__upd{font-size:11px;color:var(--mute);margin-top:18px}
+.lg__toc{margin:36px 0 8px;padding:20px 22px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.lg__toc p{font-size:10.5px;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.lg__toc ol{list-style:none;columns:2;column-gap:32px;font-size:13px;line-height:1.5}
+.lg__toc li{break-inside:avoid;margin-bottom:7px}
+.lg__toc a{color:var(--soft)}.lg__toc a:hover{color:var(--ink)}
+.lg .art__body h2{font-size:22px;scroll-margin-top:90px}
+.lg .art__body h3{font-size:16px;font-weight:500;margin:26px 0 10px}
+@media (max-width:760px){.lg__toc ol{columns:1}}
