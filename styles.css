@@ -942,3 +942,6 @@ p{color:var(--soft)}
 @media(max-width:1000px){#mac .pr__s .mac{width:140%;margin-left:0}}
 .dl__shot .three{width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(14,11,10,.25))}
 .dl__shot{height:auto;min-height:420px}.dl__shot .mac{width:100%;max-height:none}
+/* both download panels: identical box, image fits inside */
+.dl__shot{aspect-ratio:16/10;height:auto;min-height:0;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.dl__shot>img{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;justify-self:center;align-self:center}
