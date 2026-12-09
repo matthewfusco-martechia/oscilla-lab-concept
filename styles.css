@@ -932,3 +932,5 @@ p{color:var(--soft)}
 .lib__mark{position:absolute;top:28px;right:28px;width:min(44%,260px);height:auto;pointer-events:none}
 @media(max-width:760px){.lib__mark{width:38%;top:20px;right:20px}}
 .mdl img{width:28px;height:28px;padding:5px;box-sizing:border-box;background:#0e0b0a;border-radius:7px}
+.lib__mark{top:-18%;right:-16%;width:min(66%,400px);transform:rotate(-8deg)}
+@media(max-width:760px){.lib__mark{top:-14%;right:-18%;width:58%}}
