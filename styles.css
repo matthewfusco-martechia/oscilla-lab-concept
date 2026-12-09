@@ -866,7 +866,3 @@ p{color:var(--soft)}
 .win{padding:8px;background:#0b0b0b;border-radius:12px}
 .win img{border-radius:6px}
 
-/* hero band: black backdrop */
-.band{background:#0b0b0b!important}
-.band::before,.band::after{display:none}
-.win{box-shadow:0 0 0 1px rgba(255,255,255,.08)}
