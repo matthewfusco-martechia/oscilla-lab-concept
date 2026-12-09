@@ -863,5 +863,5 @@ p{color:var(--soft)}
 @media (max-width:760px){.lg__toc ol{columns:1}}
 
 /* hero screenshot: no white frame */
-.win{padding:0;background:none;border-radius:12px;overflow:hidden}
-.win img{border-radius:0}
+.win{padding:8px;background:#0b0b0b;border-radius:12px}
+.win img{border-radius:6px}
