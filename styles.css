@@ -861,3 +861,7 @@ p{color:var(--soft)}
 .lg .art__body h2{font-size:22px;scroll-margin-top:90px}
 .lg .art__body h3{font-size:16px;font-weight:500;margin:26px 0 10px}
 @media (max-width:760px){.lg__toc ol{columns:1}}
+
+/* hero screenshot: no white frame */
+.win{padding:0;background:none;border-radius:12px;overflow:hidden}
+.win img{border-radius:0}
