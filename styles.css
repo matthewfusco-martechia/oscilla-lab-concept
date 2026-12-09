@@ -940,3 +940,5 @@ p{color:var(--soft)}
 #mac .pr__s{place-items:center start;padding-right:0}
 #mac .pr__s .mac{width:150%;max-width:none;margin-left:6%}
 @media(max-width:1000px){#mac .pr__s .mac{width:140%;margin-left:0}}
+.dl__shot .three{width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(14,11,10,.25))}
+.dl__shot{height:auto;min-height:420px}.dl__shot .mac{width:100%;max-height:none}
