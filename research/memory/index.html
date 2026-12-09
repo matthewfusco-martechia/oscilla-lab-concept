@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=73">
+<link rel="stylesheet" href="../../styles.css?v=74">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -83,12 +83,12 @@
       </section>
       <section class="sec" id="findings" aria-labelledby="findings-h">
         <p class="mono sec__no"><b>03</b>Findings</p>
-        <h2 class="two" id="findings-h">Early measurements. <span class="m">One model, one machine each.</span></h2>
+        <h2 class="two" id="findings-h">Early measurements. <span class="m">One model and one device each.</span></h2>
         <ol class="rows sec__body">
-          <li><span class="n">Mac</span><h3>In-place KV cache</h3><p>Peak memory fell 32.5% at a 4,096-token context on a Mac mini M4, at a 1.5% cost in speed.</p></li>
-          <li><span class="n">iPhone</span><h3>Memory-mapped weights</h3><p>Mapping a 4B model’s weights adds about 18 to 20 MB to the app’s footprint, against about 2,178 MB when they are copied.</p></li>
+          <li><span class="n">Mac</span><h3>In-place KV cache</h3><p>On Qwen3-0.6B on a Mac mini M4, writing the cache in place lowered peak memory by 23 to 33% compared with our own copying path. This was not a comparison with stock MLX. It cost 1.5% in speed, which failed the experiment’s own speed criterion, so it is not free.</p></li>
+          <li><span class="n">iPhone</span><h3>One copy of the weights</h3><p>On an iPhone 18 Pro with Qwen3-4B, loading the weights so they count once cut the memory iOS charges to the app from 2,310 MiB to 469 MiB on chat, and from 2,987 MiB to 1,099 MiB on a long code prompt. That let a 16,384-token context run, where stock MLX Swift reached 5,120. Preliminary: one device, not yet independently reproduced.</p></li>
         </ol>
-        <div class="note-slot" style="margin-top:24px"><p class="mono">Draft · Sign-off needed</p><p>These figures come from the project’s own record and are marked there as measured. Confirm them, and the model and device for each, before this page is public.</p></div>
+        <div class="prose sec__body" style="margin-top:20px"><p>The iPhone saving is in what iOS counts against the app, not in physical memory. The weights still sit in RAM as file-backed pages the system can reclaim. That accounting is what decides whether the app gets closed.</p></div>
       </section>
       <section class="sec" id="status" aria-labelledby="status-h">
         <p class="mono sec__no"><b>04</b>Status</p>

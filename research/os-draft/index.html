@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=73">
+<link rel="stylesheet" href="../../styles.css?v=74">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -73,19 +73,18 @@
       </section>
       <section class="sec" id="hypothesis" aria-labelledby="hypothesis-h">
         <p class="mono sec__no"><b>02</b>Hypothesis</p>
-        <h2 class="two" id="hypothesis-h">Drafting that fits a phone. <span class="m">Working across models and using little extra memory are the goals. Neither is shown yet.</span></h2>
-        <div class="note-slot sec__body"><p class="mono">Draft · Hypothesis</p><p>What “universal” and “memory-efficient” mean precisely in OS Draft, in your words. I have not guessed at the mechanism.</p></div>
+        <h2 class="two" id="hypothesis-h">One drafter for many models, in under 100 MB. <span class="m">Both are research targets. Neither is shown yet.</span></h2>
+        <div class="prose sec__body"><p><strong>Universal</strong> means one shared drafting component that serves several different models, with at most a small adapter for each, instead of a separate draft model for every one.</p><p><strong>Memory-efficient</strong> means the whole drafting system adds less than 100 MB to peak memory while it runs, measured on the device rather than estimated from file sizes.</p></div>
       </section>
       <section class="sec" id="approach" aria-labelledby="approach-h">
         <p class="mono sec__no"><b>03</b>Approach</p>
-        <h2 class="two" id="approach-h">Nothing published yet.</h2>
-        <div class="note-slot sec__body"><p class="mono">Draft · Approach</p><p>How the drafter works, at whatever level you are willing to share.</p></div>
+        <h2 class="two" id="approach-h">A shared trunk, small adapters.</h2>
+        <div class="prose sec__body"><p>A small model proposes the next few tokens, and the main model checks them in one pass. It keeps only the tokens it would have produced itself, so the output does not change.</p><p>The candidate design is a shared trunk of about 10 million parameters, plus a small adapter for each target model. It is a design, not an established capability.</p><p>The first targets are Qwen3-0.6B to build the pipeline, then Qwen3-1.7B as the first practical model, then the Gemma and LFM families.</p></div>
       </section>
       <section class="sec" id="experiments" aria-labelledby="experiments-h">
         <p class="mono sec__no"><b>04</b>Experiments and findings</p>
         <h2 class="two" id="experiments-h">One feasibility experiment. <span class="m">Early, and not enough to draw a conclusion.</span></h2>
-        <div class="prose sec__body"><p>We trained a small drafter for a 0.6B model and measured how often its guesses were accepted on chat. The results were early. Training is paused while the engine work continues.</p></div>
-        <div class="note-slot" style="margin-top:24px"><p class="mono">Draft · Numbers held back</p><p>The acceptance figures from this experiment are not shown until you decide they are ready to publish.</p></div>
+        <div class="prose sec__body"><p>Early, and negative so far.</p><ul><li>A public draft head, tested our way, was accepted 0.50 of the time on chat, against the 0.70 its authors published.</li><li>Our first trained prototype, for Qwen3-0.6B, was accepted 0.41 of the time: about 1.7 tokens per pass of the main model. That is not enough to speed up chat.</li></ul><p>Training is paused while the engine work continues.</p></div>
       </section>
       <section class="sec" id="status" aria-labelledby="status-h">
         <p class="mono sec__no"><b>05</b>Status</p>

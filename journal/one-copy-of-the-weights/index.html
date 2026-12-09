@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=73">
+<link rel="stylesheet" href="../../styles.css?v=74">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -70,10 +70,11 @@
       </header>
       <div class="art__body">
 <p>Yesterday we wrote that <a href="../../journal/memory-on-a-phone/">on a phone, memory decides which models can run at all</a>. Today we have the first result that turns that idea into something you could use. On an iPhone 18 Pro, with Qwen3-4B-Instruct and no additional memory entitlements, OS Inference now holds a 16,384-token context. Stock MLX, on the same phone and model, reached 5,120. Our own previous build reached 4,096.</p>
-<p>That is 3.2 times the context of stock MLX. The output is identical, and decoding speed is comparable.</p>
+<p>That is 3.2 times the context of stock MLX. Ours completed 16,384 tokens three times out of three and failed at the next size we tried, 20,480, three times out of three, so the real limit lies between the two. At sizes both engines can run, the output matches stock token for token. At 16,384 there is nothing to compare it with, because stock cannot run that size.</p>
+<p class="corr"><strong>Preliminary.</strong> These iPhone results come from one device and have not yet been independently reproduced. We accept a result only after that.</p>
 <figure class="jf"><div class="jf__h"><span>Fig. 1 · Largest context that ran</span><span>Measured, iPhone</span></div><div class="jf__b"><svg viewBox="0 0 720 158" role="img" aria-label="Largest context: 4,096 before, 5,120 stock MLX, 16,384 now"><g class="bar"><title>3.2× the context on an iPhone, from one copy of the weights — Oscilla Journal</title><text x="186" y="27" text-anchor="end" class="ink">OS Inference, before</text><rect x="200" y="10" width="107.5" height="24" rx="3" fill="#b8b4b0"/><text x="317.5" y="27" class="ink">4,096 tokens</text></g><g class="bar"><title>3.2× the context on an iPhone, from one copy of the weights — Oscilla Journal</title><text x="186" y="71" text-anchor="end" class="ink">Stock MLX</text><rect x="200" y="54" width="134.4" height="24" rx="3" fill="#0e0b0a"/><text x="344.4" y="71" class="ink">5,120 tokens</text></g><g class="bar"><title>3.2× the context on an iPhone, from one copy of the weights — Oscilla Journal</title><text x="186" y="115" text-anchor="end" class="ink">OS Inference, now</text><rect x="200" y="98" width="430.0" height="24" rx="3" fill="#ff6a2b"/><text x="640.0" y="115" class="ink">16,384 tokens</text></g><text x="200" y="148">Largest context that ran. iPhone 18 Pro, Qwen3-4B-Instruct, no extra memory entitlement.</text></svg></div><figcaption>Repeated in three out of three native runs. One device. It has not been validated independently yet.</figcaption></figure>
 <h2>How: one copy of the weights</h2>
-<p>The new build keeps a single copy of the model’s weights in the memory iOS counts against the app. That leaves far more of the app’s memory allowance for the context.</p>
+<p>The new build keeps a single copy of the model’s weights in the memory iOS counts against the app. That leaves far more of the app’s memory allowance for the context. The weights still sit in physical RAM, as file-backed pages the system can reclaim, so this is a saving in what iOS charges the app, not in RAM used.</p>
 <figure class="jf"><div class="jf__h"><span>Fig. 2 · Memory counted against the app</span><span>Measured, iPhone</span></div><div class="jf__b"><svg viewBox="0 0 720 202" role="img" aria-label="App-accounted memory, stock MLX versus OS Inference"><g class="bar"><title>3.2× the context on an iPhone, from one copy of the weights — Oscilla Journal</title><text x="186" y="27" text-anchor="end" class="ink">Code · stock MLX</text><rect x="200" y="10" width="430.0" height="24" rx="3" fill="#0e0b0a"/><text x="640.0" y="27" class="ink">2,987 MiB</text></g><g class="bar"><title>3.2× the context on an iPhone, from one copy of the weights — Oscilla Journal</title><text x="186" y="71" text-anchor="end" class="ink">Code · OS Inference</text><rect x="200" y="54" width="158.2" height="24" rx="3" fill="#ff6a2b"/><text x="368.2" y="71" class="ink">1,099 MiB  (−63.2%)</text></g><g class="bar"><title>3.2× the context on an iPhone, from one copy of the weights — Oscilla Journal</title><text x="186" y="115" text-anchor="end" class="ink">Chat · stock MLX</text><rect x="200" y="98" width="332.5" height="24" rx="3" fill="#0e0b0a"/><text x="542.5" y="115" class="ink">2,310 MiB</text></g><g class="bar"><title>3.2× the context on an iPhone, from one copy of the weights — Oscilla Journal</title><text x="186" y="159" text-anchor="end" class="ink">Chat · OS Inference</text><rect x="200" y="142" width="67.5" height="24" rx="3" fill="#ff6a2b"/><text x="277.5" y="159" class="ink">469 MiB  (−79.7%)</text></g><text x="200" y="192">Memory counted against the app’s iOS limit. Not total physical RAM.</text></svg></div><figcaption>A reduction in application-accounted memory, not in total physical RAM compared with stock. The capacity gain it produces is repeatable.</figcaption></figure>
 <h2>What a long context costs in time</h2>
 <table>
@@ -82,27 +83,30 @@
 </table>
 <p>Reading a long document takes time on a phone, but it works. Long conversations and local document analysis are where this matters most. We have not yet worked out the limits of model loading or how this behaves when the system is short on memory.</p>
 <h2>Fast mode passes its first quality check</h2>
-<p>Fast mode is the opt-in setting that trades exact numerical agreement for speed. Its first quality evaluation passed every gate we registered before running it:</p>
+<p>Fast mode is the opt-in setting that trades exact numerical agreement for speed. Its first quality evaluation, on two 4B models on a Mac, passed every gate. The gates were written before any Fast output was examined, and anchored to how much stock MLX differs from itself. On Qwen3-4B-Instruct:</p>
 <ul>
 <li><strong>1,199 of 1,200</strong> task outputs identical to the reference.</li>
 <li><strong>No measured decline</strong> in task accuracy.</li>
 <li><strong>45 of 45</strong> speculative decoding correctness checks passed.</li>
 </ul>
-<p>The numerical differences Fast introduces are about the size of the differences between stock MLX’s own execution paths. This is preliminary: one model, Qwen3-4B-Instruct, on an M4 Mac, not yet on iPhone. Fast stays opt-in.</p>
+<p>On the other 4B model, 12 of 1,200 outputs differed, and one answer changed from right to wrong. The 45 checks are nine prompts at five speculation settings, confirming Fast gives the same output with and without speculation. Fast has not run on an iPhone yet, and it is not faster for ordinary token-by-token generation. It stays opt-in.</p>
 <h2>Where we stand against stock MLX</h2>
 <table>
-<thead><tr><th>Benchmark</th><th>OS Inference vs. stock MLX</th></tr></thead>
+<thead><tr><th>Benchmark</th><th>vs. stock MLX</th><th>Status</th></tr></thead>
 <tbody>
-<tr><td>iPhone, 0.6B, code</td><td>2.12×</td></tr>
-<tr><td>iPhone, 0.6B, synthetic</td><td>2.41×</td></tr>
-<tr><td>Mac, 0.6B, code with tiles</td><td>up to 3.32×</td></tr>
-<tr><td>Mac, 4B, code</td><td>2.07×</td></tr>
-<tr><td>iPhone, 4B, ordinary chat</td><td>1.00×</td></tr>
-<tr><td>iPhone, 4B, context capacity</td><td><strong>3.20×</strong></td></tr>
-<tr><td>iPhone, 4B, code</td><td>pending</td></tr>
+<tr><td>Mac, 0.6B, code</td><td>about 3.0–3.3×</td><td>Validated</td></tr>
+<tr><td>Mac, 0.6B, synthetic</td><td>2.78×</td><td>Validated</td></tr>
+<tr><td>Mac, 0.6B, chat</td><td>1.37× to 0.975×</td><td>Validated</td></tr>
+<tr><td>Mac, 4B, code</td><td>2.07×</td><td>Validated</td></tr>
+<tr><td>Mac, 4B, synthetic</td><td>1.05×</td><td>Validated</td></tr>
+<tr><td>iPhone, 0.6B, code</td><td>2.12×</td><td>Preliminary</td></tr>
+<tr><td>iPhone, 0.6B, synthetic</td><td>2.41×</td><td>Preliminary</td></tr>
+<tr><td>iPhone, 4B, chat</td><td>1.00×</td><td>Preliminary</td></tr>
+<tr><td>iPhone, 4B, context capacity</td><td><strong>3.20×</strong></td><td>Preliminary</td></tr>
+<tr><td>iPhone, 4B, code</td><td>—</td><td>Pending</td></tr>
 </tbody>
 </table>
-<p>To be plain about it: ordinary chat is no faster than stock, and we have not beaten llama.cpp on coding performance. These comparisons are against stock MLX only.</p>
+<p>Validated means 20 timed runs per configuration on a Mac mini M4, interleaved with stock, output identical in every run, and reproduced independently. To be plain about the rest: ordinary chat is no faster than stock, and on a Mac llama.cpp is faster than us on code, where we run at 0.53 to 0.79 of its speed. It uses a different weight format, so that comparison is not like for like. The iPhone comparison with llama.cpp is still to come.</p>
 <h2>What still needs fixing</h2>
 <ul>
 <li>Fast’s verification kernels are about twice as efficient as Strict’s, but still behind llama.cpp.</li>
@@ -113,8 +117,8 @@
 <li>The adaptive execution policy is waiting on timed validation.</li>
 </ul>
 <h2>What this changes</h2>
-<p>We set out to make local inference faster. This is the first time we have shown a repeatable, substantial advantage with a useful 4B model on a real iPhone, rather than speeding up a small model on repetitive text. And the advantage is memory, not speed.</p>
-<p>So the next priority is the duplication during model loading. If we remove it, we can find out whether OS Inference runs larger models than stock MLX can fit under the same iOS limits. We will publish what we find, including if it does not work. OS Inference is still in development and is not publicly available. More on the <a href="../../research/os-inference/">OS Inference research page</a>.</p>
+<p>We set out to make local inference faster. This is the first time we have seen a repeatable, substantial advantage with a useful 4B model on a real iPhone, rather than speeding up a small model on repetitive text. And the advantage is memory, not speed.</p>
+<p>So the next priority is the duplication during model loading. If we remove it, we can find out whether OS Inference runs larger models than stock MLX can fit under the same iOS limits. We will publish what we find, including if it does not work. OS Inference is still in development and is not publicly available. The Oscilla apps run on MLX today, and will move to OS Inference only if testing supports it. More on the <a href="../../research/os-inference/">OS Inference research page</a>.</p>
       </div>
       <footer class="art__f mono"><a href="../../journal/">All entries →</a></footer>
     </article>
