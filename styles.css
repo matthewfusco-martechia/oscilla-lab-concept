@@ -951,3 +951,6 @@ p{color:var(--soft)}
 .mspec dd{margin:0;text-align:right}
 .corr{border-left:2px solid var(--ember);padding:10px 14px;background:rgba(255,106,43,.06);font-size:15px}
 .doc .jf{max-width:760px}
+.il{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,106,43,.55);text-underline-offset:3px;text-decoration-thickness:1px}
+.il:hover{text-decoration-color:#ff6a2b}
+.art__by a[rel=author]{color:inherit;text-decoration:none}.art__by a[rel=author]:hover{text-decoration:underline}
