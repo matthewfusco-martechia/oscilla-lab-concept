@@ -954,3 +954,4 @@ p{color:var(--soft)}
 .il{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,106,43,.55);text-underline-offset:3px;text-decoration-thickness:1px}
 .il:hover{text-decoration-color:#ff6a2b}
 .art__by a[rel=author]{color:inherit;text-decoration:none}.art__by a[rel=author]:hover{text-decoration:underline}
+.pull__so{display:inline-flex;gap:14px;margin-left:14px;padding-left:14px;border-left:1px solid var(--line)}.pull__so a{color:inherit}
