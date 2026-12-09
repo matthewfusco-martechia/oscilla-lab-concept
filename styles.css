@@ -950,3 +950,4 @@ p{color:var(--soft)}
 .mspec dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding-top:3px}
 .mspec dd{margin:0;text-align:right}
 .corr{border-left:2px solid var(--ember);padding:10px 14px;background:rgba(255,106,43,.06);font-size:15px}
+.doc .jf{max-width:760px}
