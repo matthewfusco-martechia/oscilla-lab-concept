@@ -10,8 +10,21 @@
   const chat = band.querySelector('.hd__chat');
   const msg = band.querySelector('.hd__msg');
   const rep = band.querySelector('.hd__rep');
-  const PROMPT = 'Turn my market notes into a short shopping list.';
-  const REPLY = ['Here’s a short list from this morning’s notes:', '• Two loaves of rye', '• Pears, if they’re still firm', '• Coffee beans from the corner stall'];
+  const PROMPT = 'Plan three easy days in Lisbon on a small budget.';
+  const REPLY = [
+    ['h', 'Three days in Lisbon, kept simple'],
+    ['p', 'Stay central so you can walk most of it, and lean on trams and the metro for the hills.'],
+    ['b', 'Day 1 · Baixa and Alfama'],
+    ['li', 'Start at Praça do Comércio, then walk up through Alfama in the morning, before the crowds.'],
+    ['li', 'Lunch at a tasca: the prato do dia is usually the best value.'],
+    ['li', 'Catch sunset from Miradouro de Santa Luzia.'],
+    ['b', 'Day 2 · Belém'],
+    ['li', 'Take tram 15 out to Belém and see the monastery and the tower from outside.'],
+    ['li', 'Walk the river path back toward the center as the light drops.'],
+    ['b', 'Day 3 · Bairro Alto and Príncipe Real'],
+    ['li', 'Browse the markets in the morning and keep the afternoon loose.'],
+    ['p', 'Want me to turn this into a checklist in your Field Notes project?']
+  ];
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { band.classList.add('hd--static'); return; }
 
@@ -56,13 +69,21 @@
       for (const ch of PROMPT) { typed.textContent += ch; await sleep(38 + Math.random() * 40); }
       await sleep(500);
       // send
-      band.classList.add('s-chat'); typed.textContent = '';
-      cam(.6, .34, 1.7);
+      msg.textContent = PROMPT; band.classList.add('s-chat'); typed.textContent = '';
+      cam(.6, .42, 1.5, 1100);
+      await sleep(500);
+      rep.innerHTML = '<p class="hd__think">Thinking<span>.</span><span>.</span><span>.</span></p>';
       await sleep(900);
-      for (const line of REPLY) {
-        const p = document.createElement('p'); rep.appendChild(p);
-        for (const w of line.split(' ')) { p.textContent += (p.textContent ? ' ' : '') + w; await sleep(70 + Math.random() * 60); }
-        await sleep(160);
+      rep.innerHTML = '';
+      const tok = /\S{1,5}\s*|\s+/g;
+      for (const [k, line] of REPLY) {
+        const el = document.createElement(k === 'li' ? 'li' : 'p');
+        el.className = 'k-' + k; rep.appendChild(el);
+        for (const t of line.match(tok)) {
+          el.textContent += t; chat.scrollTop = chat.scrollHeight;
+          await sleep(14 + Math.random() * 16);
+        }
+        await sleep(40);
       }
       await sleep(700);
       // sidebar pass, then pull back

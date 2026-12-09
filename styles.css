@@ -908,3 +908,11 @@ p{color:var(--soft)}
 @media (max-width:760px){.band.hd{height:clamp(260px,72vw,420px)!important;padding:0}.hd__win{width:92%;padding:3px;border-radius:8px}}
 .hd .hd__chat p{color:#e8e8e8;font-size:1.15cqw;line-height:1.55;max-width:none}
 .hd .hd__chat .hd__msg{max-width:70%}
+.hd__chat{overflow:hidden;justify-content:flex-start;scroll-behavior:auto}
+.hd .hd__rep p,.hd .hd__rep li{color:#dcdcdc;font-size:1.1cqw;line-height:1.6;margin:0 0 .5cqw;max-width:none}
+.hd .hd__rep .k-h{font-size:1.45cqw;color:#fff;font-weight:500;margin-bottom:.9cqw}
+.hd .hd__rep .k-b{color:#fff;font-weight:500;margin-top:1cqw}
+.hd .hd__rep li{list-style:none;padding-left:1.4cqw;position:relative}
+.hd .hd__rep li::before{content:"";position:absolute;left:.3cqw;top:.75cqw;width:.35cqw;height:.35cqw;border-radius:50%;background:#ff6a2b}
+.hd .hd__think{color:#8a8a8a}
+.hd__think span{animation:hdBlink 1s infinite}.hd__think span:nth-child(2){animation-delay:.2s}.hd__think span:nth-child(3){animation-delay:.4s}
