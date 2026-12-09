@@ -866,3 +866,16 @@ p{color:var(--soft)}
 .win{padding:8px;background:#0b0b0b;border-radius:12px}
 .win img{border-radius:6px}
 
+/* mobile: bigger, tighter screenshots */
+@media (max-width:760px){
+  .band{height:auto!important;padding:28px 14px}
+  .win{position:relative;top:0!important;width:100%!important;padding:5px;border-radius:10px}
+  .win img{border-radius:6px}
+  .shot{min-height:0;padding:20px 12px}
+  .shot .phone{height:420px!important;border-width:5px;border-radius:28px}
+  .shot .mac{border-radius:6px}
+  .shot .pair{flex-direction:column;align-items:center}
+  .shot .pair .mac{width:100%}
+  .shot .pair .phone{height:300px!important;margin:-120px 0 0 auto;margin-right:4px}
+  .panel{min-height:0}
+}
