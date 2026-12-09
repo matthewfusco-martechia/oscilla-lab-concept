@@ -925,3 +925,4 @@ p{color:var(--soft)}
 /* Mac shots get the black frame */
 .pr__s .mac,.dl__shot .mac,.shot .mac{background:#0b0b0b;padding:8px;border-radius:12px!important;box-sizing:border-box}
 @media(max-width:760px){.pr__s .mac,.dl__shot .mac,.shot .mac{padding:5px;border-radius:10px!important}}
+.dl__shot{grid-template-columns:minmax(0,1fr)}.dl__shot .mac{max-height:100%;width:auto;max-width:100%;justify-self:center}
