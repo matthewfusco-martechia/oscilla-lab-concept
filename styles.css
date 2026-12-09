@@ -920,3 +920,8 @@ p{color:var(--soft)}
 .art__body th,.art__body td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid rgba(14,11,10,.1)}
 .art__body th{font-family:"Geist Mono",monospace;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:#6b6764}
 .art__body td:not(:first-child),.art__body th:not(:first-child){font-variant-numeric:tabular-nums}
+/* phone png already has its own bezel: no added border */
+.pr__s .phone,.dl__shot .phone,.shot .phone,.pr__pair .phone{border:0!important;border-radius:0!important;background:none;box-shadow:none;filter:drop-shadow(0 30px 40px rgba(14,11,10,.28))}
+/* Mac shots get the black frame */
+.pr__s .mac,.dl__shot .mac,.shot .mac{background:#0b0b0b;padding:8px;border-radius:12px!important;box-sizing:border-box}
+@media(max-width:760px){.pr__s .mac,.dl__shot .mac,.shot .mac{padding:5px;border-radius:10px!important}}
