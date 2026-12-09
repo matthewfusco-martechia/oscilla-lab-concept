@@ -77,6 +77,7 @@
         <div class="sec__body" style="max-width:560px"><dl class="mspec">
                 <div><dt>Type</dt><dd>Fine-tuned language model</dd></div>
                 <div><dt>Base</dt><dd>Qwen 2.5</dd></div>
+                <div><dt>Tuning data</dt><dd>Synthetic tool-use data, compiled in-house</dd></div>
                 <div><dt>Parameters</dt><dd>1.5 billion</dd></div>
                 <div><dt>Context window</dt><dd>32K</dd></div>
                 <div><dt>On device</dt><dd>About 1.63 GB</dd></div>
@@ -88,12 +89,12 @@
       <section class="sec" id="approach" aria-labelledby="approach-h">
         <p class="mono sec__no"><b>03</b>Approach</p>
         <h2 class="two" id="approach-h">Start small, on real hardware.</h2>
-        <div class="prose sec__body"><p>Starting small is deliberate. Supporting iPhone 13 and newer gives us a broad range of real devices to learn from. The goal is not to copy the largest cloud models at a fraction of their size.</p></div>
+        <div class="prose sec__body"><p>Starting small is deliberate. Supporting iPhone 13 and newer gives us a broad range of real devices to learn from. The goal is not to copy the largest cloud models at a fraction of their size.</p><p>We tuned it on synthetic tool-use data we compiled ourselves, built to test how well a small model can use the tools in our own code.</p></div>
       </section>
       <section class="sec" id="findings" aria-labelledby="findings-h">
         <p class="mono sec__no"><b>04</b>Findings</p>
         <h2 class="two" id="findings-h">No benchmarks published. <span class="m">It is in the apps, so you can judge it by using it.</span></h2>
-        <div class="note-slot sec__body"><p class="mono">Draft · Evaluation</p><p>How OSLO compares with its Qwen 2.5 base on the tasks you tuned it for, the tuning data, and its license.</p></div>
+        <div class="note-slot sec__body"><p class="mono">Draft · Evaluation</p><p>How OSLO compares with its Qwen 2.5 base on the tool-use tasks it was tuned for, and its license.</p></div>
       </section>
       <section class="sec" id="status" aria-labelledby="status-h">
         <p class="mono sec__no"><b>05</b>Status</p>
