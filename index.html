@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=57">
+<link rel="stylesheet" href="styles.css?v=59">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -67,8 +67,16 @@
         <a class="btn btn--light" href="#download"><img src="assets/apple-touch-icon.png" alt="">Get the apps</a>
       </div>
     </div>
-    <div class="band" aria-hidden="false">
-      <div class="win rv"><img src="assets/screens/macos-home.png" alt="Oscilla for Mac: a conversation, with chats and projects in the sidebar"></div>
+    <div class="band hd" role="img" aria-label="Oscilla for Mac: opening the app and chatting with a model that runs on the Mac">
+      <div class="hd__stage">
+        <div class="hd__icon"><img src="assets/apple-touch-icon.png" alt=""><span>Oscilla</span></div>
+        <div class="hd__win">
+          <img src="assets/screens/macos-home.png" alt="">
+          <div class="hd__chat"><p class="hd__msg">Turn my market notes into a short shopping list.</p><div class="hd__rep"></div></div>
+          <div class="hd__type"><span class="t"></span><i></i></div>
+        </div>
+        <svg class="hd__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </div>
     </div>
     <div class="loop loop--flush loop--hero">
       <a class="rv" href="research/"><span class="step">Research</span><h3>We study the limits.</h3><p>What holds a model back on a phone or a laptop: memory, speed, battery and heat.</p><span class="link">Research →</span></a>
@@ -254,5 +262,6 @@
 </footer>
 
 <script src="site.js?v=16"></script>
+<script src="hero-demo.js?v=2" defer></script>
 </body>
 </html>
