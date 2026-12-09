@@ -934,3 +934,5 @@ p{color:var(--soft)}
 .mdl img{width:28px;height:28px;padding:5px;box-sizing:border-box;background:#0e0b0a;border-radius:7px}
 .lib__mark{top:-18%;right:-16%;width:min(66%,400px);transform:rotate(-8deg)}
 @media(max-width:760px){.lib__mark{top:-14%;right:-18%;width:58%}}
+.mdl img{padding:0;background:none;border-radius:0;width:22px;height:22px}
+.ticks{z-index:3}.ticks button{position:relative;z-index:3;opacity:1!important;visibility:visible!important;color:rgba(255,255,255,.55)}.ticks button[aria-selected=true]{color:#fff}
